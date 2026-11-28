@@ -696,3 +696,163 @@ input[type="checkbox"] {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
 }
+/* ===== Селектор тем ===== */
+.theme-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.theme-btn {
+  padding: 12px;
+  background: #1a2129;
+  color: #c9d1d9;
+  border: 2px solid #21262d;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: all 0.2s;
+}
+.theme-btn:hover {
+  border-color: #00aa55;
+  background: #202932;
+}
+.theme-btn.active {
+  border-color: #00ff88;
+  background: rgba(0, 255, 136, 0.08);
+}
+.theme-btn strong {
+  display: block;
+  color: #00ff88;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.theme-btn span {
+  display: block;
+  color: #8b949e;
+  font-size: 9px;
+}
+
+/* ===== Заголовок игры ===== */
+.game-header {
+  text-align: center;
+  margin-bottom: 6px;
+}
+.game-header h2 {
+  color: #00ff88;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+.game-header p {
+  color: #8b949e;
+  font-size: 9px;
+}
+.game-layout {
+  grid-template-rows: auto 1fr;
+}
+.board-area {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Аукцион ===== */
+.bid-input, .trade-money-input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  background: #1a2129;
+  border: 1px solid #21262d;
+  color: #00ff88;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ===== Обмен ===== */
+.trade-partners {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.trade-partner {
+  padding: 10px;
+  background: #1a2129;
+  color: #c9d1d9;
+  border: 2px solid;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left;
+  transition: background 0.15s;
+}
+.trade-partner:hover { background: #2a3540; }
+.trade-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 10px 0;
+}
+.trade-col {
+  padding: 8px;
+  background: #1a2129;
+  border: 1px solid #21262d;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.trade-col strong { color: #00ff88; font-size: 11px; display: block; margin-bottom: 6px; }
+.trade-col label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 11px;
+  cursor: pointer;
+}
+.trade-money {
+  margin-top: 10px;
+  padding: 8px;
+  background: #1a2129;
+  border: 1px solid #21262d;
+}
+.trade-money label { font-size: 11px; color: #8b949e; display: block; margin-bottom: 4px; }
+
+/* ===== Заложенная клетка ===== */
+.cell.mortgaged {
+  filter: grayscale(0.6);
+  border-style: dashed !important;
+}
+.cell.mortgaged .cell-color { opacity: 0.4; }
+
+/* ===== Бейдж сложности ===== */
+.diff-badge { font-size: 8px; margin-right: 2px; opacity: 0.85; }
+.quiz-progress {
+  margin-bottom: 8px;
+  padding: 5px 8px;
+  background: rgba(0, 255, 136, 0.08);
+  border-left: 3px solid #00ff88;
+  color: #8b949e;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.quiz-stat-line {
+  margin-top: 12px;
+  padding: 8px;
+  background: rgba(0, 255, 136, 0.08);
+  border-left: 3px solid #00ff88;
+  color: #c9d1d9;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.modal-content { animation: modalFadeIn 0.15s ease-out; }
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Мобильный ===== */
+@media (max-width: 900px) {
+  .theme-selector { grid-template-columns: 1fr; }
+  .game-layout { grid-template-columns: 1fr; min-width: auto; }
+  .side-panel { max-height: none; }
+}
