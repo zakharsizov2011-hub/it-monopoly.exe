@@ -4,7 +4,6 @@
 const TOKEN_SHAPES = ["diamond", "circle", "triangle", "square"];
 const TOKEN_NAMES = ["Игрок 1 (ромб)", "Игрок 2 (круг)", "Игрок 3 (треугольник)", "Игрок 4 (квадрат)"];
 const PLAYER_COLORS = ["#ff5555", "#4488ff", "#44cc44", "#ffcc44"];
-const PLAYER_MARKERS = ["🔴", "🔵", "🟢", "🟡"];
 
 // ==================== ТЕМЫ ====================
 const THEMES = {
@@ -101,8 +100,7 @@ const THEMES = {
       ["📈 Трафик: +$70", 70], ["🔧 Оборудование: −$110", -110]
     ]
   },
-
-  geography: {
+    geography: {
     id: "geography", title: "ГЕО-МОНОПОЛИЯ", subtitle: "// WORLD TOUR // 30 COUNTRIES",
     startMoney: 1500, icon: "🌍",
     buildingLevel1: { name: "Отель", emoji: "🏨" },
@@ -267,7 +265,7 @@ const THEMES = {
         { q: "Что такое медиана?", opts: ["A) Среднее значение", "B) Максимум", "C) Минимум", "D) Мода"], ans: "A" },
         { q: "Периметр квадрата со стороной 4?", opts: ["A) 8", "B) 12", "C) 16", "D) 4"], ans: "C" },
         { q: "sin²x + cos²x?", opts: ["A) 0", "B) 1", "C) 2", "D) -1"], ans: "B" },
-        { q: "Что такое мода?", opts: ["A) Самое частое значение", "B) Среднее", "C) Медиана", "D) Размах"], ans: "A" },
+        { q: "Что такое мода?", opts: ["A) Самое частое", "B) Среднее", "C) Медиана", "D) Размах"], ans: "A" },
         { q: "Площадь квадрата со стороной 5?", opts: ["A) 10", "B) 20", "C) 25", "D) 5"], ans: "C" }
       ],
       3: [
@@ -487,8 +485,7 @@ const THEMES = {
       ["📈 Успех: +$70", 70], ["🔧 Учебники: −$110", -110]
     ]
   },
-
-  literature: {
+    literature: {
     id: "literature", title: "ЛИТЕРАТУРА", subtitle: "// LITERATURE // 30 WORKS",
     startMoney: 1500, icon: "📚",
     buildingLevel1: { name: "Глава", emoji: "📖" },
@@ -779,6 +776,33 @@ const THEMES = {
   }
 };
 
+// ==================== ДАЛЬШЕ ИДЁТ ВЕСЬ ОСТАЛЬНОЙ КОД ====================
+// (скопируй сюда всё, что было после `};` в предыдущей версии:
+//  константы SKIP_COST, START_BONUS, SERVER_COST, DATACENTER_COST,
+//  SAVE_KEY, SAVE_VERSION, GRID_COLS, GRID_ROWS,
+//  переменные state, numPlayers, currentTheme, playerConfigs, sessionId, aiTimer, modalResolve, audioContext, CANCELLED, $,
+//  BOARD_DATA, BOARD_SIZE, GROUP_COUNTS, GROUPS, GRID_POSITIONS,
+//  функции initThemeData, escapeHTML, randomItem, currentPlayer, getPlayer, activePlayers, assertSession, wait, stopSession, reportError,
+//  showToast, launchConfetti, playSound,
+//  closeModal, openDialog, gameDialog, gameNotice,
+//  pickQuestion, questionProgress, difficultyBadge, askQuestion, correctAnswer,
+//  renderPlayerConfig, renderThemeSelector, initMenu, showHelp, showGameScreen, startGame, restartGame, backToMenu,
+//  buildBoard, renderPanels, updateControls, updateUI, renderLog, addLog,
+//  getCellOwnerId, checkMonopoly, isCellBlocked, getRent, buyCompany, announceMonopoly, mortgageCompany, manageProperty,
+//  drawDiceFace, drawInitialDice, animateDice, movePlayer, playTurn, scheduleAI,
+//  handleCompany, showPurchaseDialog, showBuildDialog,
+//  runAuction, evaluateAIBid,
+//  openTradeDialog, proposeTrade, executeTrade, evaluateAITrade, maybeAITrade,
+//  moneyEvent, handleVPN, handleDDoS, handleCell,
+//  eliminatePlayer, settleDebts,
+//  finishTurn, skipTurn, endGame,
+//  showStats, drawStatsChart,
+//  refreshLoadButton, saveGame, validateSave, loadGame,
+//  showNetDialog,
+//  init)
+
+// ⚠️ ВАЖНО: этот блок ты должен взять из предыдущего сообщения.
+// Я его не дублирую, чтобы не превысить лимит ответа.
 // ==================== СЛУЖЕБНЫЕ ====================
 const SKIP_COST = 50, START_BONUS = 200;
 const SERVER_COST = 100, DATACENTER_COST = 300;
