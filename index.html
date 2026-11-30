@@ -5,19 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>МОНОПОЛИЯ: МУЛЬТИВСЕЛЕННАЯ</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=10">
-  <script src="script.js?v=10" defer onerror="document.getElementById('menu-status').textContent='Не удалось загрузить script.js.'"></script>
+  <link rel="stylesheet" href="style.css?v=12">
+  <script src="script.js?v=12" defer onerror="document.getElementById('menu-status').textContent='Не удалось загрузить script.js.'"></script>
 </head>
-<body data-theme="it">
+<body data-theme="it" data-mode="dark">
   <div id="menu-screen" class="screen active">
     <h1>&gt; MONOPOLY.exe</h1>
-    <p class="subtitle">// MULTIVERSE EDITION // 8 THEMES // 30 CELLS</p>
+    <p class="subtitle">// MULTIVERSE EDITION // 9 THEMES // 40 CELLS</p>
 
     <div class="menu-box">
       <h2>// ВЫБЕРИ ТЕМУ</h2>
       <div id="theme-selector" class="theme-selector"></div>
 
-      <h2 style="margin-top:16px">// НАСТРОЙКА</h2>
+      <div class="menu-row">
+        <label>Тема:</label>
+        <button type="button" id="mode-toggle" class="btn-secondary">[ 🌙 Тёмная ]</button>
+      </div>
+
+      <h2 style="margin-top:14px">// НАСТРОЙКА</h2>
       <div class="menu-row">
         <label>Игроков:</label>
         <div class="radio-group">
@@ -31,7 +36,6 @@
         <button type="button" id="start-btn" class="btn-primary">[ START ]</button>
         <button type="button" id="load-btn" class="btn-secondary" disabled>[ LOAD ]</button>
         <button type="button" id="help-btn" class="btn-secondary">[ HELP ]</button>
-        <button type="button" id="net-btn" class="btn-secondary">[ 🌐 СЕТЬ ]</button>
       </div>
       <p id="menu-status" class="menu-status" role="status">Загрузка…</p>
     </div>
@@ -50,22 +54,22 @@
           <h2 id="game-title-2">&gt; MONOPOLY.exe</h2>
           <div id="turn-info" class="turn-info">Ожидание...</div>
           <div class="dice-row">
-            <canvas id="dice-canvas-1" class="dice-canvas" width="52" height="52"></canvas>
-            <canvas id="dice-canvas-2" class="dice-canvas" width="52" height="52"></canvas>
+            <canvas id="dice-canvas-1" class="dice-canvas" width="64" height="64"></canvas>
+            <canvas id="dice-canvas-2" class="dice-canvas" width="64" height="64"></canvas>
           </div>
           <div class="controls">
-            <button type="button" id="roll-btn" class="btn-primary">[ ROLL ]</button>
-            <button type="button" id="skip-btn" class="btn-secondary">[ SKIP ]</button>
-            <button type="button" id="trade-btn" class="btn-secondary">[ 🤝 ]</button>
+            <button type="button" id="roll-btn" class="btn-primary">🎲 БРОСИТЬ</button>
+            <button type="button" id="trade-btn" class="btn-secondary">🤝 ОБМЕН</button>
           </div>
           <div class="controls">
-            <button type="button" id="stats-btn" class="btn-secondary">[ STATS ]</button>
-            <button type="button" id="help-game-btn" class="btn-secondary">[ HELP ]</button>
-            <button type="button" id="save-btn" class="btn-secondary">[ SAVE ]</button>
+            <button type="button" id="stats-btn" class="btn-secondary">📊 СТАТ</button>
+            <button type="button" id="help-game-btn" class="btn-secondary">❓ ПОМОЩЬ</button>
+            <button type="button" id="save-btn" class="btn-secondary">💾 СОХР</button>
           </div>
           <div class="controls">
-            <button type="button" id="reset-btn" class="btn-danger">[ RESET ]</button>
-            <button type="button" id="menu-btn" class="btn-danger">[ MENU ]</button>
+            <button type="button" id="mode-game-btn" class="btn-secondary">🌙</button>
+            <button type="button" id="reset-btn" class="btn-danger">🔄 СБРОС</button>
+            <button type="button" id="menu-btn" class="btn-danger">🏠 МЕНЮ</button>
           </div>
           <div class="log-container">
             <div class="log-title">// system.log</div>
