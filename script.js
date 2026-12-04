@@ -976,12 +976,22 @@ function pickQuestion(difficulty) {
   const key = `${currentTheme.id}-${difficulty}`;
   const usedSet = new Set(used[key] || []);
   const available = pool.filter((_, i) => !usedSet.has(i));
-  if (!available.length) { used[key] = []; return randomItem(pool); }
+  if (!available.length) { used[key] = []; return shuffleQuestion(randomItem(pool)); }
   const idx = pool.indexOf(randomItem(available));
   usedSet.add(idx);
   used[key] = [...usedSet];
   state.usedQuestions = used;
-  return pool[idx];
+  return shuffleQuestion(pool[idx]);
+}
+function shuffleQuestion(q) {
+  const letters = ["A", "B", "C", "D", "E", "F"];
+  const items = q.opts.map(o => ({ text: o.replace(/^[A-F]\)\s*/, ""), right: o[0] === q.ans }));
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  const ansIdx = items.findIndex(x => x.right);
+  return { ...q, opts: items.map((x, i) => `${letters[i]}) ${x.text}`), ans: letters[ansIdx] };
 }
 function questionProgress(d) {
   if (!state) return { done: 0, total: 0 };
