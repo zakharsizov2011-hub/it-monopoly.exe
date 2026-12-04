@@ -863,7 +863,31 @@ const $ = id => document.getElementById(id);
 
 let BOARD_DATA = [], BOARD_SIZE = 0, GROUP_COUNTS = {}, GROUPS = [], GRID_POSITIONS = [];
 
+function arrangeLikeMonopoly(theme) {
+  if (theme._arranged || theme.board.length !== 40) return;
+  theme._arranged = true;
+  const slots = ["corner","C","treasury","C","tax","S","C","chance","C","C",
+    "corner","C","S","C","C","S","C","treasury","C","C",
+    "corner","C","chance","C","C","S","C","C","S","C",
+    "corner","C","C","treasury","C","S","chance","C","tax","C"];
+  const q = { corner: [], company: [], chance: [], treasury: [], tax: [], S: [] };
+  for (const c of theme.board) {
+    if (c.type === "corner") q.corner.push(c);
+    else if (c.type === "company") q.company.push(c);
+    else if (q[c.type]) q[c.type].push(c);
+    else q.S.push(c);
+  }
+  const res = new Array(40).fill(null);
+  slots.forEach((k, i) => {
+    const key = k === "C" ? "company" : k;
+    if (q[key] && q[key].length) res[i] = q[key].shift();
+  });
+  const rest = [...q.company, ...q.corner, ...q.chance, ...q.treasury, ...q.tax, ...q.S];
+  for (let i = 0; i < 40; i++) if (!res[i]) res[i] = rest.shift();
+  theme.board = res;
+}
 function initThemeData(theme) {
+  arrangeLikeMonopoly(theme);
   currentTheme = theme;
   BOARD_DATA = theme.board;
   BOARD_SIZE = BOARD_DATA.length;
@@ -874,27 +898,11 @@ function initThemeData(theme) {
       GROUP_COUNTS[cell.group]++;
     }
   }
-  (function spreadSpecials() {
-    const corners = new Set([0, 10, 20, 30]);
-    const cnt = {}; BOARD_DATA.forEach((c, i) => { if (!corners.has(i) && c.type !== "company") cnt[c.type] = (cnt[c.type] || 0) + 1; });
-    const sp = c => c.type !== "company";
-    const bad = i => { const c = BOARD_DATA[i]; if (corners.has(i) || !sp(c) || cnt[c.type] < 3) return false;
-      const n = BOARD_DATA.length; const a = BOARD_DATA[(i + n - 1) % n], b = BOARD_DATA[(i + 1) % n]; return a.type === c.type || b.type === c.type; };
-    const ok = j => { const n = BOARD_DATA.length; return !corners.has(j) && BOARD_DATA[j].type === "company" && !sp(BOARD_DATA[(j + n - 1) % n]) && !sp(BOARD_DATA[(j + 1) % n]); };
-    BOARD_DATA = BOARD_DATA.slice();
-    for (let i = 1; i < BOARD_DATA.length; i++) {
-      if (!bad(i)) continue;
-      for (let d = 1; d < 20; d++) for (const j of [i + d, i - d]) {
-        if (j < 1 || j >= BOARD_DATA.length || !ok(j)) continue;
-        const tmp = BOARD_DATA[i]; BOARD_DATA[i] = BOARD_DATA[j]; BOARD_DATA[j] = tmp; d = 99; break;
-      }
-    }
-  })();
   GRID_POSITIONS = [];
-  for (let i = 0; i < 11; i++) GRID_POSITIONS.push([i, 10]);
-  for (let i = 9; i >= 1; i--) GRID_POSITIONS.push([10, i]);
-  for (let i = 10; i >= 0; i--) GRID_POSITIONS.push([i, 0]);
-  for (let i = 1; i <= 9; i++) GRID_POSITIONS.push([0, i]);
+  for (let i = 0; i <= 10; i++) GRID_POSITIONS.push([i, 0]);
+  for (let i = 1; i <= 10; i++) GRID_POSITIONS.push([10, i]);
+  for (let i = 9; i >= 0; i--) GRID_POSITIONS.push([i, 10]);
+  for (let i = 9; i >= 1; i--) GRID_POSITIONS.push([0, i]);
 }
 
 function escapeHTML(v) { return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -1537,13 +1545,7 @@ async function openTradeDialog(initiatorId) {
     const theirAssets = partner.companies.map(ci => BOARD_DATA[ci]);
     const myHTML = myAssets.map(c => `<label><input type="checkbox" name="my-asset" value="${escapeHTML(c.name)}">${escapeHTML(c.name)} ($${c.price})</label>`).join("");
     const theirHTML = theirAssets.map(c => `<label><input type="checkbox" name="their-asset" value="${escapeHTML(c.name)}">${escapeHTML(c.name)} ($${c.price})</label>`).join("");
-    const _tr = { my: new Set(), their: new Set(), money: 0 };
-    const _h = e => { const el = e.target; if (!el || !el.name && el.id !== "trade-money") return;
-      if (el.id === "trade-money") _tr.money = parseInt(el.value, 10) || 0;
-      else { const set = el.name === "my-asset" ? _tr.my : _tr.their; if (el.checked) set.add(el.value); else set.delete(el.value); } };
-    document.addEventListener("input", _h, true); document.addEventListener("change", _h, true);
-    let result;
-    try { result = await gameDialog(token, "🤝 ОБМЕН",
+    const result = await gameDialog(token, "🤝 ОБМЕН",
       `<div class="modal-info">Партнёр: ${escapeHTML(partner.name)}<br><br>
         <div class="trade-columns">
           <div class="trade-col"><strong>Ты отдаёшь:</strong>${myAssets.length ? myHTML : "нет компаний"}</div>
@@ -1551,11 +1553,11 @@ async function openTradeDialog(initiatorId) {
         </div>
         <div class="trade-money"><label>Доплата:</label><input type="number" id="trade-money" value="0" min="-${initiator.money}" max="${partner.money}" class="trade-money-input"></div>
       </div>`,
-      [{ label: "[ ПРЕДЛОЖИТЬ ]", value: "offer", kind: "primary" }, { label: "[ ОТМЕНА ]", value: null }]); } finally { document.removeEventListener("input", _h, true); document.removeEventListener("change", _h, true); }
+      [{ label: "[ ПРЕДЛОЖИТЬ ]", value: "offer", kind: "primary" }, { label: "[ ОТМЕНА ]", value: null }]);
     if (result !== "offer") { state.phase = "ready"; updateUI(); return; }
-    const myCompanies = [..._tr.my];
-    const theirCompanies = [..._tr.their];
-    const tradeMoney = Math.max(-partner.money, Math.min(initiator.money, _tr.money));
+    const myCompanies = [...document.querySelectorAll('input[name="my-asset"]:checked')].map(el => el.value);
+    const theirCompanies = [...document.querySelectorAll('input[name="their-asset"]:checked')].map(el => el.value);
+    const tradeMoney = parseInt($("trade-money").value, 10) || 0;
     if (!myCompanies.length && !theirCompanies.length && tradeMoney === 0) { state.phase = "ready"; updateUI(); return; }
     await proposeTrade(token, initiator, partner, myCompanies, theirCompanies, tradeMoney);
     state.phase = "ready"; updateUI();
