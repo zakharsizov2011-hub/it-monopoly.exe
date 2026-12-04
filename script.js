@@ -47,6 +47,7 @@ const THEMES = {
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
       { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
     ],
     questions: {
@@ -138,6 +139,7 @@ const THEMES = {
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
       { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
     ],
     questions: {
@@ -225,6 +227,7 @@ const THEMES = {
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
       { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
     ],
     questions: {
@@ -318,6 +321,7 @@ const THEMES = {
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
       { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
     ],
     questions: {
@@ -411,6 +415,7 @@ const THEMES = {
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
       { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
     ],
     questions: {
@@ -506,6 +511,7 @@ const THEMES = {
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
       { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
     ],
     questions: {
@@ -599,6 +605,7 @@ const THEMES = {
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
       { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
     ],
     questions: {
@@ -692,6 +699,7 @@ const THEMES = {
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
       { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
     ],
     questions: {
@@ -787,6 +795,7 @@ const THEMES = {
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
       { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
       { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
     ],
     questions: {
@@ -843,7 +852,7 @@ const THEMES = {
 // ==================== СЛУЖЕБНЫЕ ====================
 const SERVER_COST = 100, DATACENTER_COST = 300;
 const SAVE_KEY = "monopoly_save";
-const SAVE_VERSION = 8;
+const SAVE_VERSION = 9;
 const GRID_COLS = 11, GRID_ROWS = 11;
 
 let state = null, numPlayers = 2, currentTheme = THEMES.it;
