@@ -1,3 +1,4 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,7 +6,88 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>МОНОПОЛИЯ: МУЛЬТИВСЕЛЕННАЯ</title>
   <link rel="icon" href="data:,">
-<style>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="script.js?v=16" defer onerror="document.getElementById('menu-status').textContent='Не удалось загрузить script.js.'"></script>
+</head>
+<body data-theme="it" data-mode="dark">
+  <div id="menu-screen" class="screen active">
+    <h1>&gt; MONOPOLY.exe</h1>
+    <p class="subtitle">// MULTIVERSE EDITION // 9 THEMES // 40 CELLS</p>
+    <div class="menu-box">
+      <h2>// ВЫБЕРИ ТЕМУ</h2>
+      <div id="theme-selector" class="theme-selector"></div>
+      <div class="menu-row">
+        <label>Режим:</label>
+        <button type="button" id="mode-toggle" class="btn-secondary">[ 🌙 Тёмная ]</button>
+      </div>
+      <h2 style="margin-top:14px">// НАСТРОЙКА</h2>
+      <div class="menu-row">
+        <label>Игроков:</label>
+        <div class="radio-group">
+          <button type="button" class="num-btn active" data-num="2">2</button>
+          <button type="button" class="num-btn" data-num="3">3</button>
+          <button type="button" class="num-btn" data-num="4">4</button>
+        </div>
+      </div>
+      <div id="players-config"></div>
+      <div class="menu-buttons">
+        <button type="button" id="start-btn" class="btn-primary">[ START ]</button>
+        <button type="button" id="load-btn" class="btn-secondary" disabled>[ LOAD ]</button>
+        <button type="button" id="help-btn" class="btn-secondary">[ HELP ]</button>
+      </div>
+      <p id="menu-status" class="menu-status" role="status">Загрузка…</p>
+    </div>
+  </div>
+
+  <div id="game-screen" class="screen">
+    <div class="game-layout">
+      <aside id="left-panel" class="side-panel"></aside>
+      <main class="board-area">
+        <div class="game-header">
+          <h2 id="game-title">&gt; MONOPOLY.exe</h2>
+          <p id="game-subtitle">// MULTIVERSE EDITION</p>
+        </div>
+        <div id="board" class="board">
+          <div class="center-panel">
+            <h2 id="game-title-2">&gt; MONOPOLY.exe</h2>
+            <div id="turn-info" class="turn-info">Ожидание...</div>
+            <div class="dice-row">
+              <canvas id="dice-canvas-1" class="dice-canvas" width="64" height="64"></canvas>
+              <canvas id="dice-canvas-2" class="dice-canvas" width="64" height="64"></canvas>
+            </div>
+            <div class="controls">
+              <button type="button" id="roll-btn" class="btn-primary">🎲 БРОСИТЬ</button>
+              <button type="button" id="trade-btn" class="btn-secondary">🤝 ОБМЕН</button>
+            </div>
+            <div class="controls">
+              <button type="button" id="stats-btn" class="btn-secondary">📊 СТАТ</button>
+              <button type="button" id="help-game-btn" class="btn-secondary">❓ ПОМОЩЬ</button>
+              <button type="button" id="save-btn" class="btn-secondary">💾 СОХР</button>
+            </div>
+            <div class="controls">
+              <button type="button" id="mode-game-btn" class="btn-secondary">🌙</button>
+              <button type="button" id="reset-btn" class="btn-danger">🔄 СБРОС</button>
+              <button type="button" id="menu-btn" class="btn-danger">🏠 МЕНЮ</button>
+            </div>
+            <div class="log-container">
+              <div class="log-title">// system.log</div>
+              <div id="log" class="log" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+      <aside id="right-panel" class="side-panel"></aside>
+    </div>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+    <div id="modal-box" class="modal-box"></div>
+  </div>
+</body>
+</html>
+🎨 Файл 2: style.css
+
+/* style.css */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -209,83 +291,10 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--accent); }
 @keyframes fall { from { transform: translateY(-100%) rotate(0deg); opacity: 1; } to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
 
 @media (max-width: 1200px) { .game-layout { grid-template-columns: 160px minmax(560px, 1fr) 160px; } .theme-selector { grid-template-columns: repeat(2, 1fr); } }
-</style>
-</head>
-<body data-theme="it" data-mode="dark">
-  <div id="menu-screen" class="screen active">
-    <h1>&gt; MONOPOLY.exe</h1>
-    <p class="subtitle">// MULTIVERSE EDITION // 9 THEMES // 40 CELLS</p>
-    <div class="menu-box">
-      <h2>// ВЫБЕРИ ТЕМУ</h2>
-      <div id="theme-selector" class="theme-selector"></div>
-      <div class="menu-row">
-        <label>Режим:</label>
-        <button type="button" id="mode-toggle" class="btn-secondary">[ 🌙 Тёмная ]</button>
-      </div>
-      <h2 style="margin-top:14px">// НАСТРОЙКА</h2>
-      <div class="menu-row">
-        <label>Игроков:</label>
-        <div class="radio-group">
-          <button type="button" class="num-btn active" data-num="2">2</button>
-          <button type="button" class="num-btn" data-num="3">3</button>
-          <button type="button" class="num-btn" data-num="4">4</button>
-        </div>
-      </div>
-      <div id="players-config"></div>
-      <div class="menu-buttons">
-        <button type="button" id="start-btn" class="btn-primary">[ START ]</button>
-        <button type="button" id="load-btn" class="btn-secondary" disabled>[ LOAD ]</button>
-        <button type="button" id="help-btn" class="btn-secondary">[ HELP ]</button>
-      </div>
-      <p id="menu-status" class="menu-status" role="status">Загрузка…</p>
-    </div>
-  </div>
+@media (max-height: 720px) { .center-panel h2 { font-size: 11px; } .dice-canvas { width: 50px; height: 50px; } .log-container { min-height: 30px; } }
+⚙️ Файл 3: script.js — ЧАСТЬ 1 (начало)
 
-  <div id="game-screen" class="screen">
-    <div class="game-layout">
-      <aside id="left-panel" class="side-panel"></aside>
-      <main class="board-area">
-        <div class="game-header">
-          <h2 id="game-title">&gt; MONOPOLY.exe</h2>
-          <p id="game-subtitle">// MULTIVERSE EDITION</p>
-        </div>
-        <div id="board" class="board">
-          <div class="center-panel">
-            <h2 id="game-title-2">&gt; MONOPOLY.exe</h2>
-            <div id="turn-info" class="turn-info">Ожидание...</div>
-            <div class="dice-row">
-              <canvas id="dice-canvas-1" class="dice-canvas" width="64" height="64"></canvas>
-              <canvas id="dice-canvas-2" class="dice-canvas" width="64" height="64"></canvas>
-            </div>
-            <div class="controls">
-              <button type="button" id="roll-btn" class="btn-primary">🎲 БРОСИТЬ</button>
-              <button type="button" id="trade-btn" class="btn-secondary">🤝 ОБМЕН</button>
-            </div>
-            <div class="controls">
-              <button type="button" id="stats-btn" class="btn-secondary">📊 СТАТ</button>
-              <button type="button" id="help-game-btn" class="btn-secondary">❓ ПОМОЩЬ</button>
-              <button type="button" id="save-btn" class="btn-secondary">💾 СОХР</button>
-            </div>
-            <div class="controls">
-              <button type="button" id="mode-game-btn" class="btn-secondary">🌙</button>
-              <button type="button" id="reset-btn" class="btn-danger">🔄 СБРОС</button>
-              <button type="button" id="menu-btn" class="btn-danger">🏠 МЕНЮ</button>
-            </div>
-            <div class="log-container">
-              <div class="log-title">// system.log</div>
-              <div id="log" class="log" aria-live="polite"></div>
-            </div>
-          </div>
-        </div>
-      </main>
-      <aside id="right-panel" class="side-panel"></aside>
-    </div>
-  </div>
-
-  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
-    <div id="modal-box" class="modal-box"></div>
-  </div>
-<script>
+// script.js
 "use strict";
 
 // ==================== КОНСТАНТЫ ====================
@@ -339,6 +348,7 @@ const IT_THEME = {
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
     { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+    { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
   ],
   questions: {
@@ -439,6 +449,7 @@ const GEOGRAPHY_THEME = {
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
     { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+    { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
   ],
   questions: {
@@ -716,25 +727,12 @@ async function askQuestion(token, cell) {
 }
 function correctAnswer(q) { return q.opts.find(o => o[0] === q.ans) || "?"; }
 
-✅ Что сделано в Части 1
-index.html — полный, с кнопками 🎲 БРОСИТЬ, 🤝 ОБМЕН, 📊 СТАТ, 💾 СОХР, 🌙, 🔄, 🏠.
+console.log("📦 script.js — Часть 1 загружена (константы, темы IT и География, утилиты, модалки, таймер).");
 
-style.css — полный, с 9 темами, светлой/тёмной темой, кружками-фишками, плавными анимациями.
 
-script.js — начало: константы, темы IT и География (полностью, с вопросами), утилиты, модалки, таймер 30 секунд.
 
-📤 Что делать
-Создай 3 файла: index.html, style.css, script.js.
+// ==================== ОБЪЕКТ ВСЕХ ТЕМ ====================
 
-Скопируй код из Файла 1 → index.html, Файла 2 → style.css, Файла 3 → script.js.
-
-Пока не запускай — script.js не закончен (нет логики игры, меню, init()).
-
-Напиши мне «готово, давай часть 2» — и я пришлю темы Математика + История + Русский.
-
-⚠️ Не запускай игру сейчас — консоль будет ругаться, что нет init(). Это нормально.
-
-Готов? Пиши «часть 2». 🚀
 
 // ==================== ТЕМА: МАТЕМАТИКА ====================
 const MATH_THEME = {
@@ -779,6 +777,7 @@ const MATH_THEME = {
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
     { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+    { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
   ],
   questions: {
@@ -881,6 +880,7 @@ const HISTORY_THEME = {
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
     { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+    { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
   ],
   questions: {
@@ -983,6 +983,7 @@ const RUSSIAN_THEME = {
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
     { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+    { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
   ],
   questions: {
@@ -1043,6 +1044,32 @@ const RUSSIAN_THEME = {
     ["🛠 Ремонт: −$90", -90], ["📈 Успех: +$70", 70], ["🔧 Учебники: −$110", -110]
   ]
 };
+
+// ==================== ОБЪЕКТ ВСЕХ ТЕМ ====================
+const THEMES = {
+  it: IT_THEME,
+  geography: GEOGRAPHY_THEME,
+  math: MATH_THEME,
+  history: HISTORY_THEME,
+  russian: RUSSIAN_THEME
+};
+
+console.log("📦 script.js — Часть 2 загружена (добавлены темы Математика, История, Русский).");
+
+// ==================== ОБЪЕКТ ВСЕХ ТЕМ ====================
+
+
+// ==================== ОБЪЕКТ ВСЕХ ТЕМ ====================
+const THEMES = {
+  it: IT_THEME,
+  geography: GEOGRAPHY_THEME,
+  math: MATH_THEME,
+  history: HISTORY_THEME,
+  russian: RUSSIAN_THEME
+};
+
+console.log("📦 script.js — Часть 2 загружена (добавлены темы Математика, История, Русский).");
+
 // ==================== ТЕМА: ЛИТЕРАТУРА ====================
 const LITERATURE_THEME = {
   id: "literature", title: "ЛИТЕРАТУРА", subtitle: "// LITERATURE", startMoney: 1500, icon: "📚",
@@ -1086,6 +1113,7 @@ const LITERATURE_THEME = {
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
     { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+    { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
   ],
   questions: {
@@ -1188,6 +1216,7 @@ const BIOLOGY_THEME = {
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
     { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+    { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
   ],
   questions: {
@@ -1290,6 +1319,7 @@ const PHYSICS_THEME = {
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
     { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+    { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
   ],
   questions: {
@@ -1394,6 +1424,7 @@ const SCHOOL_THEME = {
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
     { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
+    { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
     { name: "🏁 ФИНИШ", type: "corner", color: "#2d3238" }
   ],
   questions: {
@@ -1452,6 +1483,33 @@ const SCHOOL_THEME = {
     ["🛠 Ремонт: −$90", -90], ["📈 Успех: +$70", 70], ["🔧 Учебники: −$110", -110]
   ]
 };
+
+// ==================== ОБЪЕКТ ВСЕХ ТЕМ ====================
+const THEMES = {
+  it: IT_THEME,
+  geography: GEOGRAPHY_THEME,
+  math: MATH_THEME,
+  history: HISTORY_THEME,
+  russian: RUSSIAN_THEME,
+  literature: LITERATURE_THEME,
+  biology: BIOLOGY_THEME,
+  physics: PHYSICS_THEME,
+  school: SCHOOL_THEME
+};
+
+console.log("📦 script.js — Часть 3 загружена (все 9 тем добавлены).");
+
+// ==================== ОБЪЕКТ ВСЕХ ТЕМ ====================
+const THEMES = {
+  it: IT_THEME,
+  geography: GEOGRAPHY_THEME,
+  math: MATH_THEME,
+  history: HISTORY_THEME,
+  russian: RUSSIAN_THEME
+};
+
+console.log("📦 script.js — Часть 3 загружена (все 9 тем добавлены).");
+
 // ==================== СОСТОЯНИЕ ====================
 let state = null, numPlayers = 2, currentTheme = THEMES.it;
 const playerConfigs = Array.from({ length: 4 }, (_, i) => ({ name: TOKEN_NAMES[i], isAI: false }));
@@ -2523,25 +2581,5 @@ function init() {
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
 else init();
-✅ Что сделано в Части 4
-Вся логика игры: броски, ходы, покупка, аренда, аукцион, обмен, монополии, банкротство.
 
-Меню с 9 темами, светлая/тёмная тема.
-
-Таймер 30 секунд на вопрос.
-
-Сохранение/загрузка в localStorage.
-
-Статистика с графиком.
-
-init() — запускает всё.
-
-📤 Что делать
-Открой script.js.
-
-Найди последнюю строку:
-
-const THEMES = {it:IT_THEME,geography:GEOGRAPHY_THEME,math:MATH_THEME,history:HISTORY_THEME,russian:RUSSIAN_THEME,literature:LITERATURE_THEME,biology:BIOLOGY_THEME,physics:PHYSICS_THEME,school:SCHOOL_THEME};
-
-</script>
-</body>
+console.log("📦 script.js — Часть 3 загружена (все 9 тем добавлены).");
