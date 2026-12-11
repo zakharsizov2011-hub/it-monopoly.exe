@@ -3,132 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>IT-МОНОПОЛИЯ</title>
-
+  <title>МОНОПОЛИЯ: МУЛЬТИВСЕЛЕННАЯ</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=2">
-
-  <script
-    src="script.js?v=2"
-    defer
-    onerror="document.getElementById('menu-status').textContent='Не удалось загрузить script.js. Проверьте имя файла и его расположение.'"
-  ></script>
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="script.js?v=16" defer onerror="document.getElementById('menu-status').textContent='Не удалось загрузить script.js.'"></script>
 </head>
-
-<body>
+<body data-theme="it" data-mode="dark">
   <div id="menu-screen" class="screen active">
-    <h1>&gt; IT-MONOPOLY.exe</h1>
-    <p class="subtitle">// CORPORATE BATTLE // 30 CELLS</p>
-
+    <h1>&gt; MONOPOLY.exe</h1>
+    <p class="subtitle">// MULTIVERSE EDITION // 9 THEMES // 40 CELLS</p>
     <div class="menu-box">
-      <h2>// НАСТРОЙКА</h2>
-
+      <h2>// ВЫБЕРИ ТЕМУ</h2>
+      <div id="theme-selector" class="theme-selector"></div>
+      <div class="menu-row">
+        <label>Режим:</label>
+        <button type="button" id="mode-toggle" class="btn-secondary">[ 🌙 Тёмная ]</button>
+      </div>
+      <h2 style="margin-top:14px">// НАСТРОЙКА</h2>
       <div class="menu-row">
         <label>Игроков:</label>
-
         <div class="radio-group">
           <button type="button" class="num-btn active" data-num="2">2</button>
           <button type="button" class="num-btn" data-num="3">3</button>
           <button type="button" class="num-btn" data-num="4">4</button>
         </div>
       </div>
-
       <div id="players-config"></div>
-
       <div class="menu-buttons">
-        <button type="button" id="start-btn" class="btn-primary">
-          [ START ]
-        </button>
-
-        <button type="button" id="load-btn" class="btn-secondary" disabled>
-          [ LOAD ]
-        </button>
-
-        <button type="button" id="help-btn" class="btn-secondary">
-          [ HELP ]
-        </button>
+        <button type="button" id="start-btn" class="btn-primary">[ START ]</button>
+        <button type="button" id="load-btn" class="btn-secondary" disabled>[ LOAD ]</button>
+        <button type="button" id="help-btn" class="btn-secondary">[ HELP ]</button>
       </div>
-
-      <p id="menu-status" class="menu-status" role="status">
-        Загрузка скрипта…
-      </p>
+      <p id="menu-status" class="menu-status" role="status">Загрузка…</p>
     </div>
   </div>
 
   <div id="game-screen" class="screen">
     <div class="game-layout">
       <aside id="left-panel" class="side-panel"></aside>
-
       <main class="board-area">
-        <div id="board" class="board"></div>
-
-        <div class="center-panel">
-          <h2>&gt; IT-MONOPOLY.exe</h2>
-
-          <div id="turn-info" class="turn-info">
-            Ожидание...
-          </div>
-
-          <canvas id="dice-canvas" width="100" height="100"></canvas>
-
-          <div class="controls">
-            <button type="button" id="roll-btn" class="btn-primary">
-              [ ROLL ]
-            </button>
-
-            <button type="button" id="skip-btn" class="btn-secondary">
-              [ SKIP ]
-            </button>
-          </div>
-
-          <div class="controls">
-            <button type="button" id="stats-btn" class="btn-secondary">
-              [ STATS ]
-            </button>
-
-            <button type="button" id="help-game-btn" class="btn-secondary">
-              [ HELP ]
-            </button>
-          </div>
-
-          <div class="controls">
-            <button type="button" id="save-btn" class="btn-secondary">
-              [ SAVE ]
-            </button>
-
-            <button type="button" id="reset-btn" class="btn-danger">
-              [ RESET ]
-            </button>
-
-            <button type="button" id="menu-btn" class="btn-danger">
-              [ MENU ]
-            </button>
-          </div>
-
-          <p class="board-hint">
-            Нажми на свою компанию на поле или в списке,
-            чтобы заложить её или выкупить.
-          </p>
-
-          <div class="log-container">
-            <div class="log-title">// system.log</div>
-            <div id="log" class="log" aria-live="polite"></div>
+        <div class="game-header">
+          <h2 id="game-title">&gt; MONOPOLY.exe</h2>
+          <p id="game-subtitle">// MULTIVERSE EDITION</p>
+        </div>
+        <div id="board" class="board">
+          <div class="center-panel">
+            <h2 id="game-title-2">&gt; MONOPOLY.exe</h2>
+            <div id="turn-info" class="turn-info">Ожидание...</div>
+            <div class="dice-row">
+              <canvas id="dice-canvas-1" class="dice-canvas" width="64" height="64"></canvas>
+              <canvas id="dice-canvas-2" class="dice-canvas" width="64" height="64"></canvas>
+            </div>
+            <div class="controls">
+              <button type="button" id="roll-btn" class="btn-primary">🎲 БРОСИТЬ</button>
+              <button type="button" id="trade-btn" class="btn-secondary">🤝 ОБМЕН</button>
+            </div>
+            <div class="controls">
+              <button type="button" id="stats-btn" class="btn-secondary">📊 СТАТ</button>
+              <button type="button" id="help-game-btn" class="btn-secondary">❓ ПОМОЩЬ</button>
+              <button type="button" id="save-btn" class="btn-secondary">💾 СОХР</button>
+            </div>
+            <div class="controls">
+              <button type="button" id="mode-game-btn" class="btn-secondary">🌙</button>
+              <button type="button" id="reset-btn" class="btn-danger">🔄 СБРОС</button>
+              <button type="button" id="menu-btn" class="btn-danger">🏠 МЕНЮ</button>
+            </div>
+            <div class="log-container">
+              <div class="log-title">// system.log</div>
+              <div id="log" class="log" aria-live="polite"></div>
+            </div>
           </div>
         </div>
       </main>
-
       <aside id="right-panel" class="side-panel"></aside>
     </div>
   </div>
 
-  <div
-    id="modal-overlay"
-    class="modal-overlay"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modal-title"
-  >
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
     <div id="modal-box" class="modal-box"></div>
   </div>
 </body>
