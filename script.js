@@ -1,1686 +1,2689 @@
 "use strict";
 
-// ==================== ТЕМЫ ====================
-const THEMES = {
-  it: {
-    id: "it",
-    title: "IT-МОНОПОЛИЯ",
-    subtitle: "// CORPORATE BATTLE // 30 CELLS",
-    startMoney: 1500,
-    icon: "💻",
-    buildingLevel1: { name: "Сервер", emoji: "🖥" },
-    buildingLevel2: { name: "Дата-центр", emoji: "🏢" },
-    board: [
-      { name: "🚀 СТАРТ", type: "start", color: "#2d3238" },
-      { name: "HONOR", type: "company", price: 60, rent: 4, color: "#8b4513", group: "Коричневый", difficulty: 1 },
-      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
-      { name: "XIAOMI", type: "company", price: 60, rent: 6, color: "#8b4513", group: "Коричневый", difficulty: 1 },
-      { name: "🧾 НАЛОГ", type: "tax", color: "#2d3238" },
-      { name: "CISCO", type: "company", price: 100, rent: 10, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "🌐 VPN", type: "vpn", color: "#ff8c00" },
-      { name: "RED HAT", type: "company", price: 100, rent: 10, color: "#87ceeb", group: "Голубой", difficulty: 2 },
-      { name: "UBUNTU", type: "company", price: 120, rent: 12, color: "#87ceeb", group: "Голубой", difficulty: 2 },
-      { name: "⚔️ DDoS", type: "ddos", color: "#ff8c00" },
-      { name: "AMD", type: "company", price: 140, rent: 14, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
-      { name: "INTEL", type: "company", price: 140, rent: 14, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "LENOVO", type: "company", price: 160, rent: 16, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "🔒 SANDBOX", type: "sandbox", color: "#2d3238" },
-      { name: "SAMSUNG", type: "company", price: 180, rent: 18, color: "#ffa500", group: "Оранжевый", difficulty: 2 },
-      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
-      { name: "ASUS", type: "company", price: 180, rent: 18, color: "#ffa500", group: "Оранжевый", difficulty: 2 },
-      { name: "💥 БАГ", type: "bug", color: "#ff8c00" },
-      { name: "YANDEX", type: "company", price: 200, rent: 20, color: "#ff0000", group: "Красный", difficulty: 3 },
-      { name: "🏆 ХАКАТОН", type: "hackathon", color: "#2d3238" },
-      { name: "VK TECH", type: "company", price: 200, rent: 20, color: "#ff0000", group: "Красный", difficulty: 3 },
-      { name: "OZON", type: "company", price: 220, rent: 22, color: "#ff0000", group: "Красный", difficulty: 3 },
-      { name: "🐧 OPEN SRC", type: "opensource", color: "#ff8c00" },
-      { name: "KASPERSKY", type: "company", price: 240, rent: 24, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "HUAWEI", type: "company", price: 260, rent: 26, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "MICROSOFT", type: "company", price: 280, rent: 28, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "ORACLE", type: "company", price: 300, rent: 30, color: "#228b22", group: "Зелёный", difficulty: 3 },
-      { name: "IBM", type: "company", price: 320, rent: 32, color: "#228b22", group: "Зелёный", difficulty: 3 },
-      { name: "NVIDIA", type: "company", price: 350, rent: 35, color: "#1e3a8a", group: "Тёмно-синий", difficulty: 3 }
-    ],
-    questions: {
-      1: [
-        { q: "Сколько бит в одном байте?", opts: ["A) 4", "B) 8", "C) 16", "D) 10"], ans: "B" },
-        { q: "Что означает CPU?", opts: ["A) Центральный процессор", "B) Видеокарта", "C) Блок питания", "D) Сетевая карта"], ans: "A" },
-        { q: "Какая память теряет данные при выключении?", opts: ["A) SSD", "B) RAM", "C) HDD", "D) Flash"], ans: "B" },
-        { q: "Команда Linux: список файлов?", opts: ["A) cd", "B) pwd", "C) ls", "D) rm"], ans: "C" },
-        { q: "Порт HTTP?", opts: ["A) 21", "B) 22", "C) 80", "D) 443"], ans: "C" },
-        { q: "Что означает LAN?", opts: ["A) Local Area Network", "B) Large Access Node", "C) Link Aggregation", "D) Local App Network"], ans: "A" },
-        { q: "Порт SSH?", opts: ["A) 21", "B) 22", "C) 80", "D) 443"], ans: "B" },
-        { q: "Что такое AI?", opts: ["A) Auto Input", "B) Artificial Intelligence", "C) Advanced Interface", "D) Auto Integer"], ans: "B" },
-        { q: "Что такое DNS?", opts: ["A) Протокол файлов", "B) Система доменных имён", "C) Язык разметки", "D) Тип памяти"], ans: "B" },
-        { q: "Маска /24?", opts: ["A) 255.0.0.0", "B) 255.255.0.0", "C) 255.255.255.0", "D) 255.255.255.255"], ans: "C" },
-        { q: "Что делает ping?", opts: ["A) Копирует файлы", "B) Проверяет доступность", "C) Удаляет файлы", "D) Меняет права"], ans: "B" },
-        { q: "Что такое RAM?", opts: ["A) Постоянная", "B) Оперативная", "C) Видеопамять", "D) Кэш"], ans: "B" }
-      ],
-      2: [
-        { q: "Система счисления в процессоре?", opts: ["A) 10-я", "B) 8-я", "C) 2-я", "D) 16-я"], ans: "C" },
-        { q: "Права root в Linux?", opts: ["A) admin", "B) sudo", "C) rootgo", "D) access"], ans: "B" },
-        { q: "Пакетный менеджер Ubuntu?", opts: ["A) yum", "B) apt", "C) pacman", "D) brew"], ans: "B" },
-        { q: "Атака потоком запросов?", opts: ["A) Фишинг", "B) DDoS", "C) Брутфорс", "D) Сниффинг"], ans: "B" },
-        { q: "IP и маска интерфейса?", opts: ["A) ifconfig", "B) lsblk", "C) df -h", "D) uname -a"], ans: "A" },
-        { q: "Файл hosts в Windows?", opts: ["A) boot.ini", "B) hosts", "C) autoexec.bat", "D) config.sys"], ans: "B" },
-        { q: "SQL: выборка?", opts: ["A) INSERT", "B) UPDATE", "C) SELECT", "D) DELETE"], ans: "C" },
-        { q: "Что такое DHCP?", opts: ["A) Протокол файлов", "B) Авто-выдача IP", "C) Язык разметки", "D) Тип памяти"], ans: "B" },
-        { q: "Порт HTTPS?", opts: ["A) 25", "B) 53", "C) 80", "D) 443"], ans: "D" },
-        { q: "Что делает grep?", opts: ["A) Ищет текст", "B) Удаляет", "C) Копирует", "D) Меняет владельца"], ans: "A" },
-        { q: "Уровень OSI для IP?", opts: ["A) 1", "B) 2", "C) 3", "D) 7"], ans: "C" },
-        { q: "Что такое VPN?", opts: ["A) Частная сеть", "B) Протокол файлов", "C) Язык", "D) База"], ans: "A" }
-      ],
-      3: [
-        { q: "Шифрование в HTTPS?", opts: ["A) MD5", "B) AES", "C) SHA-1", "D) DES"], ans: "B" },
-        { q: "Что такое CIDR?", opts: ["A) Classless Inter-Domain Routing", "B) Common Internet Data Route", "C) Central Internet Data Router", "D) Class Interface Data Route"], ans: "A" },
-        { q: "Открытые порты Linux?", opts: ["A) netstat -tuln", "B) ls -la", "C) df -h", "D) uname -a"], ans: "A" },
-        { q: "Что такое RAID 1?", opts: ["A) Чередование", "B) Зеркалирование", "C) Чётность", "D) Гибрид"], ans: "B" },
-        { q: "Уровень OSI для шифрования?", opts: ["A) 3", "B) 4", "C) 6", "D) 7"], ans: "C" },
-        { q: "Что такое BGP?", opts: ["A) Протокол маршрутизации", "B) База", "C) Язык", "D) Кодек"], ans: "A" },
-        { q: "Атака подмены DNS?", opts: ["A) DDoS", "B) DNS-спуфинг", "C) Брутфорс", "D) SQL-инъекция"], ans: "B" },
-        { q: "ACID в БД?", opts: ["A) Свойства транзакций", "B) Индекс", "C) Язык", "D) Формат"], ans: "A" },
-        { q: "Синхронизация времени?", opts: ["A) HTTP", "B) NTP", "C) SMTP", "D) FTP"], ans: "B" },
-        { q: "Что такое NAT?", opts: ["A) Преобразование адресов", "B) Шифрование", "C) Язык", "D) Формат"], ans: "A" },
-        { q: "Цифровые подписи?", opts: ["A) RSA", "B) MD5", "C) Base64", "D) XOR"], ans: "A" },
-        { q: "Что такое SLA?", opts: ["A) Service Level Agreement", "B) System Load Average", "C) Software License Act", "D) Secure Login Access"], ans: "A" }
-      ]
-    },
-    chance: [
-      ["💾 Утечка данных: −$150", -150], ["🚀 Инвестиции: +$300", 300],
-      ["🐛 Найдена ошибка: +$100", 100], ["⚡ Ремонт сервера: −$200", -200],
-      ["🏅 Выигран тендер: +$250", 250], ["🔒 Восстановление: −$180", -180],
-      ["💡 Патент: +$200", 200], ["📉 Акции упали: −$120", -120]
-    ],
-    treasury: [
-      ["💰 Дивиденды: +$80", 80], ["🧾 Налог: −$100", -100],
-      ["🎁 Бонус: +$60", 60], ["🛠 Рефакторинг: −$90", -90],
-      ["📈 Трафик: +$70", 70], ["🔧 Оборудование: −$110", -110]
-    ]
-  },
+// ==================== ДАННЫЕ ====================
 
-  geography: {
-    id: "geography",
-    title: "ГЕО-МОНОПОЛИЯ",
-    subtitle: "// WORLD TOUR // 30 COUNTRIES",
-    startMoney: 1500,
-    icon: "🌍",
-    buildingLevel1: { name: "Отель", emoji: "🏨" },
-    buildingLevel2: { name: "Мегаполис", emoji: "🏙" },
-    board: [
-      { name: "🌍 СТАРТ", type: "start", color: "#2d3238" },
-      { name: "🇵🇹 ПОРТУГАЛИЯ", type: "company", price: 60, rent: 4, color: "#8b4513", group: "Коричневый", difficulty: 1 },
-      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
-      { name: "🇬🇷 ГРЕЦИЯ", type: "company", price: 60, rent: 6, color: "#8b4513", group: "Коричневый", difficulty: 1 },
-      { name: "🧾 НАЛОГ", type: "tax", color: "#2d3238" },
-      { name: "🇪🇬 ЕГИПЕТ", type: "company", price: 100, rent: 10, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "✈️ ВИЗА", type: "visa", color: "#ff8c00" },
-      { name: "🇹🇷 ТУРЦИЯ", type: "company", price: 100, rent: 10, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "🇹🇭 ТАИЛАНД", type: "company", price: 120, rent: 12, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "🚫 САНКЦИИ", type: "sanctions", color: "#ff8c00" },
-      { name: "🇪🇸 ИСПАНИЯ", type: "company", price: 140, rent: 14, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
-      { name: "🇮🇹 ИТАЛИЯ", type: "company", price: 140, rent: 14, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "🇫🇷 ФРАНЦИЯ", type: "company", price: 160, rent: 16, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "🏝 ОСТРОВ", type: "island", color: "#2d3238" },
-      { name: "🇬🇧 ВЕЛИКОБРИТАНИЯ", type: "company", price: 180, rent: 18, color: "#ffa500", group: "Оранжевый", difficulty: 2 },
-      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
-      { name: "🇩🇪 ГЕРМАНИЯ", type: "company", price: 180, rent: 18, color: "#ffa500", group: "Оранжевый", difficulty: 2 },
-      { name: "🌋 ЗЕМЛЕТРЯСЕНИЕ", type: "earthquake", color: "#ff8c00" },
-      { name: "🇯🇵 ЯПОНИЯ", type: "company", price: 200, rent: 20, color: "#ff0000", group: "Красный", difficulty: 2 },
-      { name: "🏆 ТУРНИР", type: "tournament", color: "#2d3238" },
-      { name: "🇨🇳 КИТАЙ", type: "company", price: 200, rent: 20, color: "#ff0000", group: "Красный", difficulty: 2 },
-      { name: "🇮🇳 ИНДИЯ", type: "company", price: 220, rent: 22, color: "#ff0000", group: "Красный", difficulty: 2 },
-      { name: "🎭 КАРНАВАЛ", type: "carnival", color: "#ff8c00" },
-      { name: "🇧🇷 БРАЗИЛИЯ", type: "company", price: 240, rent: 24, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "🇦🇺 АВСТРАЛИЯ", type: "company", price: 260, rent: 26, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "🇨🇦 КАНАДА", type: "company", price: 280, rent: 28, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "🇺🇸 США", type: "company", price: 300, rent: 30, color: "#228b22", group: "Зелёный", difficulty: 3 },
-      { name: "🇷🇺 РОССИЯ", type: "company", price: 320, rent: 32, color: "#228b22", group: "Зелёный", difficulty: 3 },
-      { name: "🌏 АВСТРАЛИЯ-2", type: "company", price: 350, rent: 35, color: "#1e3a8a", group: "Тёмно-синий", difficulty: 3 }
-    ],
-    questions: {
-      1: [
-        { q: "Самый большой океан?", opts: ["A) Атлантический", "B) Индийский", "C) Тихий", "D) Северный Ледовитый"], ans: "C" },
-        { q: "Столица Франции?", opts: ["A) Лондон", "B) Париж", "C) Берлин", "D) Мадрид"], ans: "B" },
-        { q: "Самая длинная река?", opts: ["A) Амазонка", "B) Нил", "C) Янцзы", "D) Миссисипи"], ans: "B" },
-        { q: "Сколько континентов?", opts: ["A) 5", "B) 6", "C) 7", "D) 8"], ans: "C" },
-        { q: "Столица России?", opts: ["A) Санкт-Петербург", "B) Москва", "C) Казань", "D) Новосибирск"], ans: "B" },
-        { q: "Где Эйфелева башня?", opts: ["A) Лондон", "B) Париж", "C) Рим", "D) Берлин"], ans: "B" },
-        { q: "Самый большой материк?", opts: ["A) Африка", "B) Евразия", "C) Северная Америка", "D) Антарктида"], ans: "B" },
-        { q: "Столица Японии?", opts: ["A) Осака", "B) Токио", "C) Киото", "D) Хиросима"], ans: "B" },
-        { q: "Самая большая страна?", opts: ["A) Канада", "B) Китай", "C) Россия", "D) США"], ans: "C" },
-        { q: "Что такое экватор?", opts: ["A) Линия, делящая Землю", "B) Полюс", "C) Горы", "D) Океан"], ans: "A" },
-        { q: "Где пирамиды Гизы?", opts: ["A) Мексика", "B) Египет", "C) Индия", "D) Перу"], ans: "B" },
-        { q: "Столица Италии?", opts: ["A) Милан", "B) Венеция", "C) Рим", "D) Неаполь"], ans: "C" }
-      ],
-      2: [
-        { q: "Пролив между Европой и Азией?", opts: ["A) Босфор", "B) Гибралтар", "C) Магелланов", "D) Берингов"], ans: "A" },
-        { q: "Самое глубокое озеро?", opts: ["A) Байкал", "B) Танганьика", "C) Каспийское", "D) Верхнее"], ans: "A" },
-        { q: "Где Мачу-Пикчу?", opts: ["A) Мексика", "B) Перу", "C) Чили", "D) Бразилия"], ans: "B" },
-        { q: "Климат Сахары?", opts: ["A) Тропический", "B) Умеренный", "C) Арктический", "D) Субтропический"], ans: "A" },
-        { q: "Столица Австралии?", opts: ["A) Сидней", "B) Мельбурн", "C) Канберра", "D) Брисбен"], ans: "C" },
-        { q: "Вулкан в Италии?", opts: ["A) Этна", "B) Фудзи", "C) Килиманджаро", "D) Эльбрус"], ans: "A" },
-        { q: "Океан у Антарктиды?", opts: ["A) Тихий", "B) Южный", "C) Атлантический", "D) Индийский"], ans: "B" },
-        { q: "Где Амазонка?", opts: ["A) Бразилия", "B) Аргентина", "C) Перу", "D) Колумбия"], ans: "A" },
-        { q: "Столица Канады?", opts: ["A) Торонто", "B) Оттава", "C) Ванкувер", "D) Монреаль"], ans: "B" },
-        { q: "Самая высокая гора?", opts: ["A) Эверест", "B) К2", "C) Эльбрус", "D) Килиманджаро"], ans: "A" },
-        { q: "Что такое архипелаг?", opts: ["A) Группа островов", "B) Полуостров", "C) Залив", "D) Пролив"], ans: "A" },
-        { q: "Где пирамиды Майя?", opts: ["A) Мексика", "B) Египет", "C) Перу", "D) Бразилия"], ans: "A" }
-      ],
-      3: [
-        { q: "Канал между Средиземным и Красным?", opts: ["A) Панамский", "B) Суэцкий", "C) Кильский", "D) Коринфский"], ans: "B" },
-        { q: "Что такое муссон?", opts: ["A) Сезонный ветер", "B) Течение", "C) Облака", "D) Осадки"], ans: "A" },
-        { q: "Столица Монголии?", opts: ["A) Улан-Батор", "B) Астана", "C) Бишкек", "D) Ташкент"], ans: "A" },
-        { q: "Тектоника плит?", opts: ["A) Движение литосферных плит", "B) Климат", "C) Вулканы", "D) Реки"], ans: "A" },
-        { q: "Страна с максимумом часовых поясов?", opts: ["A) США", "B) Россия", "C) Китай", "D) Франция"], ans: "D" },
-        { q: "Пролив между Азией и Америкой?", opts: ["A) Берингов", "B) Гибралтар", "C) Босфор", "D) Малаккский"], ans: "A" },
-        { q: "Что такое эстуарий?", opts: ["A) Затопленное устье", "B) Перевал", "C) Ледник", "D) Плато"], ans: "A" },
-        { q: "Климат Великобритании?", opts: ["A) Морской умеренный", "B) Континентальный", "C) Тропический", "D) Арктический"], ans: "A" },
-        { q: "Что такое мегалополис?", opts: ["A) Слияние агломераций", "B) Малый город", "C) Столица", "D) Деревня"], ans: "A" },
-        { q: "Что такое Вади?", opts: ["A) Сухое русло", "B) Оазис", "C) Бархан", "D) Солёное озеро"], ans: "A" },
-        { q: "Море без берегов?", opts: ["A) Саргассово", "B) Мёртвое", "C) Чёрное", "D) Красное"], ans: "A" },
-        { q: "Что такое гейзер?", opts: ["A) Горячий источник", "B) Вулкан", "C) Ледник", "D) Озеро"], ans: "A" }
-      ]
-    },
-    chance: [
-      ["🌪 Стихийное бедствие: −$150", -150], ["🏖 Туристический бум: +$300", 300],
-      ["🛂 Упрощение виз: +$100", 100], ["🌊 Наводнение: −$200", -200],
-      ["🏅 Приняли в ЮНЕСКО: +$250", 250], ["🚫 Санкции: −$180", -180],
-      ["💎 Найдены ресурсы: +$200", 200], ["📉 Падение туризма: −$120", -120]
-    ],
-    treasury: [
-      ["💰 Экспорт: +$80", 80], ["🧾 Пошлины: −$100", -100],
-      ["🎁 Гуманитарная помощь: +$60", 60], ["🛠 Инфраструктура: −$90", -90],
-      ["📈 Рост ВВП: +$70", 70], ["🔧 Ремонт дорог: −$110", -110]
-    ]
+const BOARD_DATA = [
+  {
+    name: "🚀 СТАРТ",
+    type: "start",
+    color: "#2d3238",
+    sector: "Служебная"
   },
-
-  math: {
-    id: "math",
-    title: "МАТЕМАТИЧЕСКАЯ МОНОПОЛИЯ",
-    subtitle: "// MATH BATTLE // 30 TOPICS",
-    startMoney: 1500,
-    icon: "📐",
-    buildingLevel1: { name: "Формула", emoji: "📐" },
-    buildingLevel2: { name: "Теорема", emoji: "🧮" },
-    board: [
-      { name: "🎯 СТАРТ", type: "start", color: "#2d3238" },
-      { name: "ЧИСЛА", type: "company", price: 60, rent: 4, color: "#8b4513", group: "Коричневый", difficulty: 1 },
-      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
-      { name: "СЧЁТ", type: "company", price: 60, rent: 6, color: "#8b4513", group: "Коричневый", difficulty: 1 },
-      { name: "🧾 НАЛОГ", type: "tax", color: "#2d3238" },
-      { name: "ДРОБИ", type: "company", price: 100, rent: 10, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "📏 ЛИНЕЙКА", type: "ruler", color: "#ff8c00" },
-      { name: "ПРОЦЕНТЫ", type: "company", price: 100, rent: 10, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "УРАВНЕНИЯ", type: "company", price: 120, rent: 12, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "❌ ОШИБКА", type: "math_error", color: "#ff8c00" },
-      { name: "ГЕОМЕТРИЯ", type: "company", price: 140, rent: 14, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
-      { name: "ТРЕУГОЛЬНИКИ", type: "company", price: 140, rent: 14, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "ОКРУЖНОСТИ", type: "company", price: 160, rent: 16, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "📐 ЦИРКУЛЬ", type: "compass", color: "#2d3238" },
-      { name: "ФУНКЦИИ", type: "company", price: 180, rent: 18, color: "#ffa500", group: "Оранжевый", difficulty: 2 },
-      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
-      { name: "ГРАФИКИ", type: "company", price: 180, rent: 18, color: "#ffa500", group: "Оранжевый", difficulty: 2 },
-      { name: "💥 ОШИБКА В РАСЧЁТАХ", type: "calc_error", color: "#ff8c00" },
-      { name: "ЛОГАРИФМЫ", type: "company", price: 200, rent: 20, color: "#ff0000", group: "Красный", difficulty: 2 },
-      { name: "🏆 ОЛИМПИАДА", type: "olympiad", color: "#2d3238" },
-      { name: "ПРОИЗВОДНЫЕ", type: "company", price: 200, rent: 20, color: "#ff0000", group: "Красный", difficulty: 3 },
-      { name: "ИНТЕГРАЛЫ", type: "company", price: 220, rent: 22, color: "#ff0000", group: "Красный", difficulty: 3 },
-      { name: "🧮 СЧЁТЫ", type: "abacus", color: "#ff8c00" },
-      { name: "МАТРИЦЫ", type: "company", price: 240, rent: 24, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "ВЕКТОРЫ", type: "company", price: 260, rent: 26, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "ТЕОРИЯ ЧИСЕЛ", type: "company", price: 280, rent: 28, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "ТОПОЛОГИЯ", type: "company", price: 300, rent: 30, color: "#228b22", group: "Зелёный", difficulty: 3 },
-      { name: "ТЕОРИЯ ВЕРОЯТНОСТЕЙ", type: "company", price: 320, rent: 32, color: "#228b22", group: "Зелёный", difficulty: 3 },
-      { name: "ТЕОРЕМА ФЕРМА", type: "company", price: 350, rent: 35, color: "#1e3a8a", group: "Тёмно-синий", difficulty: 3 }
-    ],
-    questions: {
-      1: [
-        { q: "Сколько будет 7 × 8?", opts: ["A) 54", "B) 56", "C) 48", "D) 64"], ans: "B" },
-        { q: "Сколько градусов в прямом угле?", opts: ["A) 45", "B) 90", "C) 180", "D) 360"], ans: "B" },
-        { q: "Сколько будет 144 ÷ 12?", opts: ["A) 10", "B) 11", "C) 12", "D) 14"], ans: "C" },
-        { q: "Чему равно π примерно?", opts: ["A) 2.14", "B) 3.14", "C) 4.14", "D) 1.14"], ans: "B" },
-        { q: "Сколько сторон у треугольника?", opts: ["A) 2", "B) 3", "C) 4", "D) 5"], ans: "B" },
-        { q: "Сколько будет 2³?", opts: ["A) 6", "B) 8", "C) 9", "D) 4"], ans: "B" },
-        { q: "Что такое периметр?", opts: ["A) Сумма длин сторон", "B) Площадь", "C) Объём", "D) Угол"], ans: "A" },
-        { q: "15% от 200?", opts: ["A) 20", "B) 30", "C) 25", "D) 40"], ans: "B" },
-        { q: "Сколько минут в часе?", opts: ["A) 50", "B) 60", "C) 70", "D) 100"], ans: "B" },
-        { q: "Какое число чётное?", opts: ["A) 3", "B) 5", "C) 8", "D) 7"], ans: "C" },
-        { q: "0,5 + 0,5?", opts: ["A) 0,10", "B) 1", "C) 0,5", "D) 1,5"], ans: "B" },
-        { q: "Сколько нулей в миллионе?", opts: ["A) 5", "B) 6", "C) 7", "D) 4"], ans: "B" }
-      ],
-      2: [
-        { q: "Сумма углов треугольника?", opts: ["A) 90°", "B) 180°", "C) 270°", "D) 360°"], ans: "B" },
-        { q: "2⁵?", opts: ["A) 16", "B) 24", "C) 32", "D) 64"], ans: "C" },
-        { q: "Теорема Пифагора?", opts: ["A) a² + b² = c²", "B) a + b = c", "C) a × b = c", "D) a ÷ b = c"], ans: "A" },
-        { q: "Что такое функция?", opts: ["A) Правило соответствия", "B) Число", "C) Угол", "D) Точка"], ans: "A" },
-        { q: "sin(30°)?", opts: ["A) 0,5", "B) 1", "C) 0", "D) √3/2"], ans: "A" },
-        { q: "log₂(8)?", opts: ["A) 2", "B) 3", "C) 4", "D) 8"], ans: "B" },
-        { q: "Производная?", opts: ["A) Скорость изменения", "B) Площадь", "C) Пересечение", "D) Угол"], ans: "A" },
-        { q: "Площадь круга?", opts: ["A) πr²", "B) 2πr", "C) πd", "D) r²"], ans: "A" },
-        { q: "5!?", opts: ["A) 25", "B) 100", "C) 120", "D) 60"], ans: "C" },
-        { q: "Гипотенуза?", opts: ["A) √(a² + b²)", "B) a + b", "C) a × b", "D) 2a"], ans: "A" },
-        { q: "Интеграл?", opts: ["A) Площадь под графиком", "B) Скорость", "C) Угол", "D) Точка"], ans: "A" },
-        { q: "Сумма 1..10?", opts: ["A) 45", "B) 55", "C) 50", "D) 100"], ans: "B" }
-      ],
-      3: [
-        { q: "Что такое матрица?", opts: ["A) Таблица чисел", "B) Тип числа", "C) Функция", "D) Фигура"], ans: "A" },
-        { q: "Символ ∫?", opts: ["A) Интеграл", "B) Сумма", "C) Предел", "D) Производная"], ans: "A" },
-        { q: "Корней при D > 0?", opts: ["A) 0", "B) 1", "C) 2", "D) 3"], ans: "C" },
-        { q: "Предел функции?", opts: ["A) Значение, к которому стремится", "B) Максимум", "C) Минимум", "D) Разрыв"], ans: "A" },
-        { q: "i²?", opts: ["A) 1", "B) -1", "C) 0", "D) i"], ans: "B" },
-        { q: "Вероятность?", opts: ["A) Отношение благоприятных к общим", "B) Сумма", "C) Произведение", "D) Разность"], ans: "A" },
-        { q: "Топология?", opts: ["A) Наука о непрерывности", "B) О числах", "C) О формах", "D) О вероятности"], ans: "A" },
-        { q: "Теорема Ферма?", opts: ["A) a^n + b^n = c^n не имеет решений при n>2", "B) a+b=b+a", "C) a²+b²=c²", "D) x²=1"], ans: "A" },
-        { q: "Что такое вектор?", opts: ["A) Величина с направлением", "B) Функция", "C) Число", "D) Матрица"], ans: "A" },
-        { q: "Символ ∑?", opts: ["A) Сумма", "B) Интеграл", "C) Предел", "D) Производная"], ans: "A" },
-        { q: "Дисперсия?", opts: ["A) Мера разброса", "B) Среднее", "C) Мода", "D) Медиана"], ans: "A" },
-        { q: "Что такое аксиома?", opts: ["A) Утверждение без доказательства", "B) Теорема", "C) Формула", "D) Лемма"], ans: "A" },
-        { q: "Символ ∞?", opts: ["A) Бесконечность", "B) Ноль", "C) Единица", "D) Пи"], ans: "A" }
-      ]
-    },
-    chance: [
-      ["❌ Ошибка в расчётах: −$150", -150], ["🏆 Победа на олимпиаде: +$300", 300],
-      ["💡 Новое открытие: +$100", 100], ["🧮 Сбой калькулятора: −$200", -200],
-      ["📐 Найден грант: +$250", 250], ["📉 Провал публикации: −$180", -180],
-      ["🎓 Стипендия: +$200", 200], ["📉 Потеря рейтинга: −$120", -120]
-    ],
-    treasury: [
-      ["💰 Грант: +$80", 80], ["🧾 Налог: −$100", -100],
-      ["🎁 Премия: +$60", 60], ["🛠 Проверка: −$90", -90],
-      ["📈 Рейтинг: +$70", 70], ["🔧 Оборудование: −$110", -110]
-    ]
+  {
+    name: "HONOR",
+    type: "company",
+    price: 100,
+    rent: 25,
+    color: "#1e90ff",
+    sector: "Мобильный",
+    q: "Сколько бит в одном байте?",
+    opts: ["A) 4", "B) 8", "C) 16", "D) 10"],
+    ans: "B"
   },
-
-  history: {
-    id: "history",
-    title: "ИСТОРИЧЕСКАЯ МОНОПОЛИЯ",
-    subtitle: "// HISTORY BATTLE // 30 ERAS",
-    startMoney: 1500,
-    icon: "🏛",
-    buildingLevel1: { name: "Крепость", emoji: "🏰" },
-    buildingLevel2: { name: "Империя", emoji: "👑" },
-    board: [
-      { name: "⏳ СТАРТ", type: "start", color: "#2d3238" },
-      { name: "ДРЕВНИЙ ЕГИПЕТ", type: "company", price: 60, rent: 4, color: "#8b4513", group: "Коричневый", difficulty: 1 },
-      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
-      { name: "ДРЕВНЯЯ ГРЕЦИЯ", type: "company", price: 60, rent: 6, color: "#8b4513", group: "Коричневый", difficulty: 1 },
-      { name: "🧾 НАЛОГ", type: "tax", color: "#2d3238" },
-      { name: "ДРЕВНИЙ РИМ", type: "company", price: 100, rent: 10, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "⚔️ ВОЙНА", type: "war", color: "#ff8c00" },
-      { name: "ВИЗАНТИЯ", type: "company", price: 100, rent: 10, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "КИЕВСКАЯ РУСЬ", type: "company", price: 120, rent: 12, color: "#87ceeb", group: "Голубой", difficulty: 1 },
-      { name: "🏴 РЕВОЛЮЦИЯ", type: "revolution", color: "#ff8c00" },
-      { name: "МОНГОЛЬСКАЯ ИМПЕРИЯ", type: "company", price: 140, rent: 14, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "🎴 КАЗНА", type: "treasury", color: "#9b59b6" },
-      { name: "СРЕДНЕВЕКОВЬЕ", type: "company", price: 140, rent: 14, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "ВОЗРОЖДЕНИЕ", type: "company", price: 160, rent: 16, color: "#ff69b4", group: "Розовый", difficulty: 2 },
-      { name: "🏛 АРХИВ", type: "archive", color: "#2d3238" },
-      { name: "ИМПЕРИЯ ЦИН", type: "company", price: 180, rent: 18, color: "#ffa500", group: "Оранжевый", difficulty: 2 },
-      { name: "🎴 ШАНС", type: "chance", color: "#9b59b6" },
-      { name: "ОСМАНСКАЯ ИМПЕРИЯ", type: "company", price: 180, rent: 18, color: "#ffa500", group: "Оранжевый", difficulty: 2 },
-      { name: "🌋 КАТАКЛИЗМ", type: "cataclysm", color: "#ff8c00" },
-      { name: "РОССИЙСКАЯ ИМПЕРИЯ", type: "company", price: 200, rent: 20, color: "#ff0000", group: "Красный", difficulty: 2 },
-      { name: "🏆 ОТКРЫТИЕ", type: "discovery", color: "#2d3238" },
-      { name: "БРИТАНСКАЯ ИМПЕРИЯ", type: "company", price: 200, rent: 20, color: "#ff0000", group: "Красный", difficulty: 2 },
-      { name: "ФРАНЦУЗСКАЯ РЕВОЛЮЦИЯ", type: "company", price: 220, rent: 22, color: "#ff0000", group: "Красный", difficulty: 2 },
-      { name: "📜 МАНИФЕСТ", type: "manifest", color: "#ff8c00" },
-      { name: "ПЕРВАЯ МИРОВАЯ", type: "company", price: 240, rent: 24, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "ВТОРАЯ МИРОВАЯ", type: "company", price: 260, rent: 26, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "ХОЛОДНАЯ ВОЙНА", type: "company", price: 280, rent: 28, color: "#ffd700", group: "Жёлтый", difficulty: 3 },
-      { name: "КОСМИЧЕСКАЯ ЭРА", type: "company", price: 300, rent: 30, color: "#228b22", group: "Зелёный", difficulty: 3 },
-      { name: "ЦИФРОВАЯ ЭРА", type: "company", price: 320, rent: 32, color: "#228b22", group: "Зелёный", difficulty: 3 },
-      { name: "БУДУЩЕЕ", type: "company", price: 350, rent: 35, color: "#1e3a8a", group: "Тёмно-синий", difficulty: 3 }
-    ],
-    questions: {
-      1: [
-        { q: "Год начала Второй мировой?", opts: ["A) 1914", "B) 1939", "C) 1945", "D) 1918"], ans: "B" },
-        { q: "Первый президент США?", opts: ["A) Линкольн", "B) Вашингтон", "C) Джефферсон", "D) Рузвельт"], ans: "B" },
-        { q: "Год полёта в космос?", opts: ["A) 1957", "B) 1961", "C) 1969", "D) 1975"], ans: "B" },
-        { q: "Кто построил пирамиды?", opts: ["A) Римляне", "B) Египтяне", "C) Греки", "D) Персы"], ans: "B" },
-        { q: "Столица Древнего Рима?", opts: ["A) Афины", "B) Рим", "C) Константинополь", "D) Александрия"], ans: "B" },
-        { q: "Кто открыл Америку?", opts: ["A) Магеллан", "B) Колумб", "C) Васко да Гама", "D) Кук"], ans: "B" },
-        { q: "Год распада СССР?", opts: ["A) 1985", "B) 1991", "C) 1999", "D) 2000"], ans: "B" },
-        { q: "Первый на Луне?", opts: ["A) Гагарин", "B) Армстронг", "C) Олдрин", "D) Терешкова"], ans: "B" },
-        { q: "Что такое Средневековье?", opts: ["A) V–XV вв.", "B) Древний мир", "C) Новое время", "D) Современность"], ans: "A" },
-        { q: "Кто написал «Войну и мир»?", opts: ["A) Достоевский", "B) Толстой", "C) Пушкин", "D) Тургенев"], ans: "B" },
-        { q: "Год начала Первой мировой?", opts: ["A) 1914", "B) 1917", "C) 1939", "D) 1905"], ans: "A" },
-        { q: "Что такое демократия?", opts: ["A) Власть народа", "B) Власть царя", "C) Военный режим", "D) Анархия"], ans: "A" }
-      ],
-      2: [
-        { q: "Падение Западной Римской империи?", opts: ["A) 395", "B) 476", "C) 800", "D) 1000"], ans: "B" },
-        { q: "Кто крестил Русь?", opts: ["A) Иван Грозный", "B) Владимир Святой", "C) Пётр I", "D) Ярослав Мудрый"], ans: "B" },
-        { q: "Что такое Реформация?", opts: ["A) Реформа церкви", "B) Война", "C) Открытие", "D) Революция"], ans: "A" },
-        { q: "Первый император России?", opts: ["A) Иван IV", "B) Пётр I", "C) Николай II", "D) Александр I"], ans: "B" },
-        { q: "Год Французской революции?", opts: ["A) 1789", "B) 1804", "C) 1812", "D) 1750"], ans: "A" },
-        { q: "Кто такой Чингисхан?", opts: ["A) Основатель Монгольской империи", "B) Китайский император", "C) Римский полководец", "D) Арабский халиф"], ans: "A" },
-        { q: "Что такое Возрождение?", opts: ["A) Культурный расцвет", "B) Война", "C) Религия", "D) Династия"], ans: "A" },
-        { q: "Битва на Куликовом поле?", opts: ["A) 1240", "B) 1380", "C) 1480", "D) 1380"], ans: "B" },
-        { q: "Морской путь в Индию?", opts: ["A) Колумб", "B) Васко да Гама", "C) Магеллан", "D) Кук"], ans: "B" },
-        { q: "Великое переселение народов?", opts: ["A) Перемещение племён IV–VII вв.", "B) Крестовый поход", "C) Миграция птиц", "D) Торговый путь"], ans: "A" },
-        { q: "Кто такой Юлий Цезарь?", opts: ["A) Римский полководец", "B) Греческий философ", "C) Египетский фараон", "D) Персидский царь"], ans: "A" },
-        { q: "Год открытия Америки?", opts: ["A) 1453", "B) 1492", "C) 1519", "D) 1600"], ans: "B" }
-      ],
-      3: [
-        { q: "Что такое Вестфальский мир?", opts: ["A) Договор 1648", "B) Мир после Наполеона", "C) После Первой мировой", "D) Соглашение ООН"], ans: "A" },
-        { q: "Последний император России?", opts: ["A) Александр III", "B) Николай II", "C) Пётр III", "D) Павел I"], ans: "B" },
-        { q: "Что такое индустриализация?", opts: ["A) Переход к машинному производству", "B) Развитие сельского хозяйства", "C) Рост населения", "D) Религиозное движение"], ans: "A" },
-        { q: "Год Октябрьской революции?", opts: ["A) 1905", "B) 1917", "C) 1921", "D) 1939"], ans: "B" },
-        { q: "Что такое Ренессанс?", opts: ["A) Возрождение античности", "B) Религиозная война", "C) Феодализм", "D) Промышленный переворот"], ans: "A" },
-        { q: "Кто такой Макиавелли?", opts: ["A) Итальянский философ", "B) Римский полководец", "C) Папа Римский", "D) Французский король"], ans: "A" },
-        { q: "Что такое феодализм?", opts: ["A) Землевладение и вассалитет", "B) Рабовладение", "C) Капитализм", "D) Социализм"], ans: "A" },
-        { q: "Столетняя война?", opts: ["A) 1337–1453", "B) 1212–1314", "C) 1453–1553", "D) 1000–1100"], ans: "A" },
-        { q: "Александр Македонский?", opts: ["A) Царь Македонии", "B) Римский император", "C) Персидский шах", "D) Египетский фараон"], ans: "A" },
-        { q: "Что такое Холодная война?", opts: ["A) Противостояние СССР и США", "B) Война в Арктике", "C) Конфликт в Африке", "D) Гражданская война"], ans: "A" },
-        { q: "Год падения Берлинской стены?", opts: ["A) 1985", "B) 1989", "C) 1991", "D) 2000"], ans: "B" },
-        { q: "Что такое Просвещение?", opts: ["A) Эпоха разума", "B) Религиозное движение", "C) Военная кампания", "D) Торговый союз"], ans: "A" }
-      ]
-    },
-    chance: [
-      ["⚔️ Война: −$150", -150], ["🏆 Великая победа: +$300", 300],
-      ["💡 Научное открытие: +$100", 100], ["🌋 Катаклизм: −$200", -200],
-      ["🏛 Найдены сокровища: +$250", 250], ["🏴 Восстание: −$180", -180],
-      ["📜 Важный союз: +$200", 200], ["📉 Потеря территорий: −$120", -120]
-    ],
-    treasury: [
-      ["💰 Дань: +$80", 80], ["🧾 Налог: −$100", -100],
-      ["🎁 Дар: +$60", 60], ["🛠 Ремонт стен: −$90", -90],
-      ["📈 Расширение: +$70", 70], ["🔧 Снаряжение: −$110", -110]
-    ]
+  {
+    name: "XIAOMI",
+    type: "company",
+    price: 120,
+    rent: 30,
+    color: "#1e90ff",
+    sector: "Мобильный",
+    q: "Какая система счисления используется для представления битов?",
+    opts: ["A) Десятичная", "B) Восьмеричная", "C) Двоичная", "D) Шестнадцатеричная"],
+    ans: "C"
+  },
+  {
+    name: "🌐 VPN",
+    type: "vpn",
+    color: "#ff8c00",
+    sector: "Спецклетка"
+  },
+  {
+    name: "SAMSUNG",
+    type: "company",
+    price: 140,
+    rent: 35,
+    color: "#1e90ff",
+    sector: "Мобильный",
+    q: "Какая память обычно теряет данные при выключении питания?",
+    opts: ["A) SSD", "B) RAM", "C) HDD", "D) Flash ROM"],
+    ans: "B"
+  },
+  {
+    name: "LENOVO",
+    type: "company",
+    price: 160,
+    rent: 40,
+    color: "#228b22",
+    sector: "ПК и CPU",
+    q: "Какая команда Linux показывает список файлов?",
+    opts: ["A) cd", "B) pwd", "C) ls", "D) rm"],
+    ans: "C"
+  },
+  {
+    name: "🎴 ШАНС",
+    type: "chance",
+    color: "#9b59b6",
+    sector: "Спецклетка"
+  },
+  {
+    name: "🔒 SANDBOX",
+    type: "sandbox",
+    color: "#2d3238",
+    sector: "Служебная"
+  },
+  {
+    name: "AMD",
+    type: "company",
+    price: 200,
+    rent: 50,
+    color: "#228b22",
+    sector: "ПК и CPU",
+    q: "Какая утилита проверяет доступность узла с помощью ICMP Echo?",
+    opts: ["A) ping", "B) mkdir", "C) chmod", "D) grep"],
+    ans: "A"
+  },
+  {
+    name: "⚔️ DDoS",
+    type: "ddos",
+    color: "#ff8c00",
+    sector: "Спецклетка"
+  },
+  {
+    name: "INTEL",
+    type: "company",
+    price: 220,
+    rent: 55,
+    color: "#228b22",
+    sector: "ПК и CPU",
+    q: "Что такое CPU?",
+    opts: ["A) Центральный процессор", "B) Видеокарта", "C) Блок питания", "D) Сетевая карта"],
+    ans: "A"
+  },
+  {
+    name: "RED HAT",
+    type: "company",
+    price: 240,
+    rent: 60,
+    color: "#ffcc00",
+    sector: "ОС и софт",
+    q: "Какая команда позволяет выполнять разрешённые команды от имени другого пользователя, обычно root?",
+    opts: ["A) admin", "B) sudo", "C) rootgo", "D) access"],
+    ans: "B"
+  },
+  {
+    name: "UBUNTU",
+    type: "company",
+    price: 260,
+    rent: 65,
+    color: "#ffcc00",
+    sector: "ОС и софт",
+    q: "Какой инструмент используется для управления пакетами в Ubuntu?",
+    opts: ["A) yum", "B) apt", "C) pacman", "D) brew"],
+    ans: "B"
+  },
+  {
+    name: "CISCO",
+    type: "company",
+    price: 280,
+    rent: 70,
+    color: "#dc143c",
+    sector: "Сети",
+    q: "Какой TCP-порт по умолчанию использует SSH?",
+    opts: ["A) 21", "B) 22", "C) 80", "D) 443"],
+    ans: "B"
+  },
+  {
+    name: "🎴 КАЗНА",
+    type: "treasury",
+    color: "#9b59b6",
+    sector: "Спецклетка"
+  },
+  {
+    name: "🏆 ХАКАТОН",
+    type: "hackathon",
+    color: "#2d3238",
+    sector: "Служебная"
+  },
+  {
+    name: "KASPERSKY",
+    type: "company",
+    price: 300,
+    rent: 75,
+    color: "#dc143c",
+    sector: "Сети",
+    q: "Как называется распределённая атака, перегружающая сервис запросами?",
+    opts: ["A) Фишинг", "B) DDoS", "C) Брутфорс", "D) Сниффинг"],
+    ans: "B"
+  },
+  {
+    name: "HUAWEI",
+    type: "company",
+    price: 320,
+    rent: 80,
+    color: "#dc143c",
+    sector: "Сети",
+    q: "Как расшифровывается LAN?",
+    opts: ["A) Local Area Network", "B) Large Access Node", "C) Link Aggregation Node", "D) Local App Network"],
+    ans: "A"
+  },
+  {
+    name: "💥 БАГ",
+    type: "bug",
+    color: "#ff8c00",
+    sector: "Спецклетка"
+  },
+  {
+    name: "YANDEX",
+    type: "company",
+    price: 340,
+    rent: 85,
+    color: "#ba55d3",
+    sector: "Бигтех РФ",
+    q: "Какая система сопоставляет доменные имена и IP-адреса?",
+    opts: ["A) VPN", "B) NAT", "C) DNS", "D) MAC"],
+    ans: "C"
+  },
+  {
+    name: "VK TECH",
+    type: "company",
+    price: 360,
+    rent: 90,
+    color: "#ba55d3",
+    sector: "Бигтех РФ",
+    q: "Какой порт по умолчанию использует HTTPS?",
+    opts: ["A) 25", "B) 53", "C) 80", "D) 443"],
+    ans: "D"
+  },
+  {
+    name: "OZON",
+    type: "company",
+    price: 380,
+    rent: 95,
+    color: "#ba55d3",
+    sector: "Бигтех РФ",
+    q: "Какая из перечисленных команд может показать IP-адрес и маску сетевого интерфейса?",
+    opts: ["A) ifconfig", "B) lsblk", "C) df -h", "D) uname -a"],
+    ans: "A"
+  },
+  {
+    name: "🧾 НАЛОГ",
+    type: "tax",
+    color: "#2d3238",
+    sector: "Служебная"
+  },
+  {
+    name: "ORACLE",
+    type: "company",
+    price: 400,
+    rent: 100,
+    color: "#00ffff",
+    sector: "БД и ИИ",
+    q: "Какой оператор SQL используется для выборки данных?",
+    opts: ["A) INSERT", "B) UPDATE", "C) SELECT", "D) DELETE"],
+    ans: "C"
+  },
+  {
+    name: "MICROSOFT",
+    type: "company",
+    price: 420,
+    rent: 105,
+    color: "#ffcc00",
+    sector: "ОС и софт",
+    q: "Как называется файл локального сопоставления имён узлов и IP-адресов в Windows?",
+    opts: ["A) boot.ini", "B) hosts", "C) autoexec.bat", "D) config.sys"],
+    ans: "B"
+  },
+  {
+    name: "🐧 OPEN SRC",
+    type: "opensource",
+    color: "#ff8c00",
+    sector: "Спецклетка"
+  },
+  {
+    name: "IBM",
+    type: "company",
+    price: 440,
+    rent: 110,
+    color: "#00ffff",
+    sector: "БД и ИИ",
+    q: "Как расшифровывается AI?",
+    opts: ["A) Auto Input", "B) Artificial Intelligence", "C) Advanced Interface", "D) Auto Integer"],
+    ans: "B"
+  },
+  {
+    name: "NVIDIA",
+    type: "company",
+    price: 460,
+    rent: 115,
+    color: "#00ffff",
+    sector: "БД и ИИ",
+    q: "К какому уровню модели OSI относится IP?",
+    opts: ["A) 1", "B) 2", "C) 3", "D) 7"],
+    ans: "C"
+  },
+  {
+    name: "APPLE",
+    type: "company",
+    price: 500,
+    rent: 125,
+    color: "#1e90ff",
+    sector: "Мобильный",
+    q: "Какая маска соответствует IPv4-префиксу /24?",
+    opts: ["A) 255.0.0.0", "B) 255.255.0.0", "C) 255.255.255.0", "D) 255.255.255.255"],
+    ans: "C"
+  },
+  {
+    name: "🎴 КАЗНА",
+    type: "treasury",
+    color: "#9b59b6",
+    sector: "Спецклетка"
   }
-};
+];
 
-// ==================== СЛУЖЕБНЫЕ ====================
-const PLAYER_COLORS = ["#ff5555", "#4488ff", "#44cc44", "#ffcc44"];
+const PLAYER_COLORS = [
+  "#ff5555",
+  "#4488ff",
+  "#44cc44",
+  "#ffcc44"
+];
+
 const PLAYER_MARKERS = ["🔴", "🔵", "🟢", "🟡"];
-const SKIP_COST = 50, START_BONUS = 200;
-const SERVER_COST = 100, DATACENTER_COST = 300;
-const SAVE_KEY = "it_monopoly_save";
-const SAVE_VERSION = 5;
-const GRID_COLS = 9, GRID_ROWS = 8;
 
-let state = null, numPlayers = 2, currentTheme = THEMES.it;
-const playerConfigs = Array.from({ length: 4 }, (_, i) => ({ name: `P${i + 1}`, isAI: false }));
-let sessionId = 0, aiTimer = null, modalResolve = null, audioContext = null;
+const HOUSE_COST = 100;
+const HOTEL_COST = 300;
+const SKIP_COST = 50;
+const START_BONUS = 200;
+
+const SAVE_KEY = "it_monopoly_save";
+const SAVE_VERSION = 2;
+
+const GRID_COLS = 9;
+const GRID_ROWS = 8;
+const BOARD_SIZE = BOARD_DATA.length;
+
+const SECTOR_COUNTS = BOARD_DATA.reduce((counts, cell) => {
+  if (cell.type === "company") {
+    counts[cell.sector] = (counts[cell.sector] || 0) + 1;
+  }
+
+  return counts;
+}, {});
+
+// По часовой стрелке от нижнего правого угла.
+const GRID_POSITIONS = [];
+
+for (let col = GRID_COLS - 1; col >= 0; col--) {
+  GRID_POSITIONS.push([col, GRID_ROWS - 1]);
+}
+
+for (let row = GRID_ROWS - 2; row >= 0; row--) {
+  GRID_POSITIONS.push([0, row]);
+}
+
+for (let col = 1; col < GRID_COLS; col++) {
+  GRID_POSITIONS.push([col, 0]);
+}
+
+for (let row = 1; row < GRID_ROWS - 1; row++) {
+  GRID_POSITIONS.push([GRID_COLS - 1, row]);
+}
+
+const CHANCE_EVENTS = [
+  ["💾 Утечка данных: −$150", -150],
+  ["🚀 Инвестиции: +$300", 300],
+  ["🐛 Найдена ошибка: +$100", 100],
+  ["⚡ Ремонт сервера: −$200", -200],
+  ["🏅 Выигран тендер: +$250", 250],
+  ["🔒 Восстановление после взлома: −$180", -180],
+  ["💡 Патент: +$200", 200],
+  ["📉 Снижение стоимости акций: −$120", -120]
+];
+
+const TREASURY_EVENTS = [
+  ["💰 Дивиденды: +$80", 80],
+  ["🧾 Дополнительный налог: −$100", -100],
+  ["🎁 Бонус: +$60", 60],
+  ["🛠 Рефакторинг: −$90", -90],
+  ["📈 Рост трафика: +$70", 70],
+  ["🔧 Оборудование: −$110", -110]
+];
+
+let state = null;
+let numPlayers = 2;
+
+const playerConfigs = Array.from({ length: 4 }, (_, i) => ({
+  name: `P${i + 1}`,
+  isAI: false
+}));
+
+let sessionId = 0;
+let aiTimer = null;
+let modalResolve = null;
+let audioContext = null;
+
 const CANCELLED = Symbol("cancelled");
+
 const $ = id => document.getElementById(id);
 
-let BOARD_DATA = [], BOARD_SIZE = 0, GROUP_COUNTS = {}, GROUPS = [], GRID_POSITIONS = [];
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 
-function initThemeData(theme) {
-  currentTheme = theme;
-  BOARD_DATA = theme.board;
-  BOARD_SIZE = BOARD_DATA.length;
-  GROUP_COUNTS = {};
-  GROUPS = [];
-  for (const cell of BOARD_DATA) {
-    if (cell.type === "company" && cell.group) {
-      if (!GROUP_COUNTS[cell.group]) { GROUP_COUNTS[cell.group] = 0; GROUPS.push(cell.group); }
-      GROUP_COUNTS[cell.group]++;
-    }
+function randomItem(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function currentPlayer() {
+  return state?.players[state.currentPlayerIdx] || null;
+}
+
+function getPlayer(id) {
+  return state?.players.find(player => player.id === id) || null;
+}
+
+function activePlayers() {
+  return state ? state.players.filter(player => !player.bankrupt) : [];
+}
+
+function assertSession(token) {
+  if (token !== sessionId || !state) {
+    throw CANCELLED;
   }
-  GRID_POSITIONS = [];
-  for (let col = GRID_COLS - 1; col >= 0; col--) GRID_POSITIONS.push([col, GRID_ROWS - 1]);
-  for (let row = GRID_ROWS - 2; row >= 0; row--) GRID_POSITIONS.push([0, row]);
-  for (let col = 1; col < GRID_COLS; col++) GRID_POSITIONS.push([col, 0]);
-  for (let row = 1; row < GRID_ROWS - 1; row++) GRID_POSITIONS.push([GRID_COLS - 1, row]);
 }
 
-// ==================== УТИЛИТЫ ====================
-function escapeHTML(v) {
-  return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-function randomItem(a) { return a[Math.floor(Math.random() * a.length)]; }
-function currentPlayer() { return state?.players[state.currentPlayerIdx] || null; }
-function getPlayer(id) { return state?.players.find(p => p.id === id) || null; }
-function activePlayers() { return state ? state.players.filter(p => !p.bankrupt) : []; }
-function assertSession(t) { if (t !== sessionId || !state) throw CANCELLED; }
-async function wait(ms, t) { await new Promise(r => setTimeout(r, ms)); assertSession(t); }
-function stopSession() { sessionId++; clearTimeout(aiTimer); aiTimer = null; closeModal(null); }
-function reportError(e) {
-  if (e === CANCELLED) return;
-  console.error("MONOPOLY:", e);
-  if (state) { state.phase = "error"; updateUI(); }
-  openDialog("Ошибка", `<div class="modal-info">${escapeHTML(e instanceof Error ? e.message : String(e))}<br><br>Подробности в консоли.</div>`);
+async function wait(ms, token) {
+  await new Promise(resolve => setTimeout(resolve, ms));
+  assertSession(token);
 }
 
-function showToast(message, type = "info") {
-  let container = document.querySelector(".toast-container");
-  if (!container) {
-    container = document.createElement("div");
-    container.className = "toast-container";
-    document.body.appendChild(container);
+function stopSession() {
+  sessionId++;
+
+  clearTimeout(aiTimer);
+  aiTimer = null;
+
+  closeModal(null);
+}
+
+function reportError(error) {
+  if (error === CANCELLED) return;
+
+  console.error("IT-MONOPOLY:", error);
+
+  if (state) {
+    state.phase = "error";
+    updateUI();
   }
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.textContent = message;
-  if (type === "error") toast.style.borderColor = "#ff5555";
-  if (type === "success") toast.style.borderColor = "#00ff88";
-  container.appendChild(toast);
-  setTimeout(() => toast.remove(), 3000);
-}
 
-function launchConfetti() {
-  const c = document.createElement("div");
-  c.className = "confetti";
-  const colors = ["#00ff88", "#00bfff", "#b967ff", "#d4a017", "#ff5555", "#ffcc00"];
-  for (let i = 0; i < 80; i++) {
-    const p = document.createElement("div");
-    p.className = "confetti-piece";
-    p.style.left = Math.random() * 100 + "%";
-    p.style.background = colors[Math.floor(Math.random() * colors.length)];
-    p.style.animationDelay = Math.random() * 0.5 + "s";
-    p.style.animationDuration = (2 + Math.random() * 2) + "s";
-    c.appendChild(p);
-  }
-  document.body.appendChild(c);
-  setTimeout(() => c.remove(), 4000);
+  const message = error instanceof Error
+    ? error.message
+    : String(error);
+
+  openDialog(
+    "Ошибка",
+    `<div class="modal-info">
+      ${escapeHTML(message)}<br><br>
+      Подробности доступны в консоли браузера.
+      Можно вернуться в меню или начать новую игру.
+    </div>`
+  );
 }
 
 // ==================== ЗВУК ====================
+
 function playSound(kind) {
   try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioContext || audioContext.state === "closed") audioContext = new AC();
-    if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
-    const o = audioContext.createOscillator(), g = audioContext.createGain();
-    const freqs = { roll: 600, success: 900, error: 250, buy: 800, dice: 450, money: 1100, win: 1300, point: 1500, auction: 1000, trade: 1200 };
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    if (!audioContext || audioContext.state === "closed") {
+      audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume().catch(() => {});
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    const frequencies = {
+      roll: 600,
+      success: 900,
+      error: 250,
+      buy: 800,
+      dice: 450,
+      money: 1100,
+      win: 1300
+    };
+
     const now = audioContext.currentTime;
-    o.frequency.value = freqs[kind] || 500;
-    g.gain.setValueAtTime(0.045, now);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-    o.connect(g); g.connect(audioContext.destination);
-    o.start(now); o.stop(now + 0.09);
-    o.onended = () => { o.disconnect(); g.disconnect(); };
-  } catch (e) {}
+
+    oscillator.frequency.value = frequencies[kind] || 500;
+
+    gain.gain.setValueAtTime(0.045, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 0.09);
+
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+    };
+  } catch (error) {
+    // Недоступность звука не должна останавливать игру.
+  }
 }
 
-// ==================== МОДАЛКИ ====================
+// ==================== МОДАЛЬНЫЕ ОКНА ====================
+
 function closeModal(result = null) {
   const resolve = modalResolve;
   modalResolve = null;
+
   $("modal-overlay").classList.remove("active");
   $("modal-box").innerHTML = "";
-  if (resolve) resolve(result);
-}
-function openDialog(title, body, buttons = [{ label: "[ OK ]", value: "ok", kind: "primary" }]) {
-  closeModal(null);
-  const box = $("modal-box");
-  box.innerHTML = `<h3 id="modal-title">${escapeHTML(title)}</h3><div class="modal-content">${body}</div><div class="modal-buttons"></div>`;
-  const actions = box.querySelector(".modal-buttons");
-  const promise = new Promise(r => { modalResolve = r; });
-  for (const a of buttons) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = `btn-${a.kind || "secondary"}`;
-    b.textContent = a.label;
-    b.disabled = Boolean(a.disabled);
-    b.addEventListener("click", () => {
-      const r = typeof a.value === "function" ? a.value() : a.value;
-      if (r !== undefined) closeModal(r);
-    });
-    actions.appendChild(b);
+
+  if (resolve) {
+    resolve(result);
   }
+}
+
+function openDialog(title, body, buttons = [
+  { label: "[ OK ]", value: "ok", kind: "primary" }
+]) {
+  closeModal(null);
+
+  const box = $("modal-box");
+
+  box.innerHTML = `
+    <h3 id="modal-title">${escapeHTML(title)}</h3>
+    <div class="modal-content">${body}</div>
+    <div class="modal-buttons"></div>
+  `;
+
+  const actions = box.querySelector(".modal-buttons");
+
+  const promise = new Promise(resolve => {
+    modalResolve = resolve;
+  });
+
+  for (const action of buttons) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = `btn-${action.kind || "secondary"}`;
+    button.textContent = action.label;
+    button.disabled = Boolean(action.disabled);
+
+    button.addEventListener("click", () => {
+      const result = typeof action.value === "function"
+        ? action.value()
+        : action.value;
+
+      // undefined означает, что окно пока нельзя закрывать.
+      if (result !== undefined) {
+        closeModal(result);
+      }
+    });
+
+    actions.appendChild(button);
+  }
+
   $("modal-overlay").classList.add("active");
-  const first = actions.querySelector("button:not(:disabled)");
-  if (first) first.focus();
+
+  const firstButton = actions.querySelector("button:not(:disabled)");
+  if (firstButton) firstButton.focus();
+
   return promise;
 }
+
 async function gameDialog(token, title, body, buttons) {
   assertSession(token);
-  const r = await openDialog(title, body, buttons);
+
+  const result = await openDialog(title, body, buttons);
+
   assertSession(token);
-  return r;
+
+  return result;
 }
+
 async function gameNotice(token, player, title, body) {
   updateUI();
-  if (!player.isAI) await gameDialog(token, title, body);
-}
 
-// ==================== ВОПРОСЫ ====================
-function pickQuestion(difficulty) {
-  if (!state) return null;
-  const used = state.usedQuestions || {};
-  const pool = currentTheme.questions[difficulty] || currentTheme.questions[1];
-  const key = `${currentTheme.id}-${difficulty}`;
-  const usedSet = new Set(used[key] || []);
-  const available = pool.filter((_, i) => !usedSet.has(i));
-  if (!available.length) {
-    used[key] = [];
-    return randomItem(pool);
+  if (!player.isAI) {
+    await gameDialog(token, title, body);
   }
-  const idx = pool.indexOf(randomItem(available));
-  usedSet.add(idx);
-  used[key] = [...usedSet];
-  state.usedQuestions = used;
-  return pool[idx];
 }
-function questionProgress(d) {
-  if (!state) return { done: 0, total: 0 };
-  const pool = currentTheme.questions[d] || currentTheme.questions[1];
-  const used = state.usedQuestions || {};
-  const key = `${currentTheme.id}-${d}`;
-  const done = (used[key] || []).length;
-  return { done, total: pool.length };
-}
-function difficultyBadge(d) { return d === 1 ? "🟢" : d === 2 ? "🟡" : "🔴"; }
-async function askQuestion(token, cell) {
-  const q = pickQuestion(cell.difficulty || 1);
-  if (!q) return null;
-  const prog = questionProgress(cell.difficulty || 1);
-  const optsHTML = q.opts.map(o => `<label><input type="radio" name="quiz-answer" value="${escapeHTML(o[0])}">${escapeHTML(o)}</label>`).join("");
-  const answer = await gameDialog(token, `🧠 ВОПРОС ${difficultyBadge(cell.difficulty || 1)}`,
-    `<div class="modal-color-bar" style="background:${cell.color}"></div>
-     <div class="quiz-progress">Сложность: ${difficultyBadge(cell.difficulty || 1)} | Использовано: ${prog.done} / ${prog.total}</div>
-     <div class="quiz-question">${escapeHTML(q.q)}</div>
-     <div class="quiz-options">${optsHTML}</div>
-     <div id="quiz-warning" class="modal-warning"></div>`,
-    [
-      { label: "[ ОТВЕТИТЬ ]", kind: "primary", value: () => {
-          const s = document.querySelector('input[name="quiz-answer"]:checked');
-          if (!s) { $("quiz-warning").textContent = "Сначала выбери вариант ответа."; return undefined; }
-          return s.value;
-        } },
-      { label: "[ ОТМЕНА ]", value: null }
-    ]);
-  if (answer === null) return null;
-  const correct = answer === q.ans;
-  if (correct) playSound("point");
-  return { correct, question: q };
-}
-function correctAnswer(q) { return q.opts.find(o => o[0] === q.ans) || "?"; }
 
 // ==================== МЕНЮ ====================
+
 function renderPlayerConfig() {
-  const c = $("players-config");
-  c.innerHTML = "";
+  const container = $("players-config");
+  container.innerHTML = "";
+
   for (let i = 0; i < numPlayers; i++) {
     const row = document.createElement("div");
+
     row.className = `player-row p${i + 1}`;
-    row.innerHTML = `<span class="name">${PLAYER_MARKERS[i]} PLAYER_${i + 1}</span>
-      <label><input type="checkbox" ${playerConfigs[i].isAI ? "checked" : ""}> ИИ-бот</label>`;
-    row.querySelector("input").addEventListener("change", e => { playerConfigs[i].isAI = e.target.checked; });
-    c.appendChild(row);
+    row.innerHTML = `
+      <span class="name">
+        ${PLAYER_MARKERS[i]} PLAYER_${i + 1}
+      </span>
+      <label>
+        <input
+          type="checkbox"
+          ${playerConfigs[i].isAI ? "checked" : ""}
+        >
+        ИИ-бот
+      </label>
+    `;
+
+    row.querySelector("input").addEventListener("change", event => {
+      playerConfigs[i].isAI = event.target.checked;
+    });
+
+    container.appendChild(row);
   }
 }
-function renderThemeSelector() {
-  const c = $("theme-selector");
-  if (!c) return;
-  c.innerHTML = "";
-  Object.values(THEMES).forEach(theme => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `theme-btn ${theme.id === currentTheme.id ? "active" : ""}`;
-    btn.dataset.theme = theme.id;
-    btn.innerHTML = `<strong>${escapeHTML(theme.title)}</strong><br><span>${escapeHTML(theme.subtitle)}</span>`;
-    btn.addEventListener("click", () => {
-      initThemeData(theme);
-      renderThemeSelector();
-      document.body.dataset.theme = theme.id;
-      $("menu-status").textContent = `Тема: ${theme.title}. Готово к старту.`;
-    });
-    c.appendChild(btn);
-  });
-}
+
 function initMenu() {
-  initThemeData(currentTheme);
-  const btns = document.querySelectorAll(".num-btn");
-  btns.forEach(b => b.addEventListener("click", () => {
-    btns.forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    numPlayers = Number(b.dataset.num);
-    renderPlayerConfig();
-  }));
+  const buttons = document.querySelectorAll(".num-btn");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      buttons.forEach(item => item.classList.remove("active"));
+
+      button.classList.add("active");
+      numPlayers = Number(button.dataset.num);
+
+      renderPlayerConfig();
+    });
+  });
+
   renderPlayerConfig();
-  renderThemeSelector();
   refreshLoadButton();
-  $("menu-status").textContent = `Тема: ${currentTheme.title}. Готово.`;
-  document.body.dataset.theme = currentTheme.id;
+
+  $("menu-status").textContent =
+    "Готово. Выбери игроков и нажми START.";
 }
+
 function showHelp() {
   if (state && state.phase !== "ready") return;
-  openDialog("// HELP.md", `<div class="modal-info">
-    <strong>Цель:</strong> остаться единственным игроком без банкротства.<br><br>
-    🎲 ROLL — бросить <strong>2 кубика</strong> (сумма от 2 до 12).<br>
-    ⏭ SKIP — пропустить ход за $${SKIP_COST}.<br>
-    🚀 Прохождение старта — +$${START_BONUS}.<br><br>
-    💼 Свободную компанию можно купить, взять через викторину или выставить на аукцион.<br>
-    🟢🟡🔴 — сложность вопроса.<br><br>
-    🔨 АУКЦИОН: все игроки (включая ботов) делают закрытые ставки.<br>
-    🤝 ОБМЕН: в STATS или по кнопке «Обмен».<br><br>
-    🚨 Чужая компания: аренда или пентест.<br>
-    🌟 Полный цвет группы → аренда ×2.<br>
-    ${currentTheme.buildingLevel1.emoji} ${currentTheme.buildingLevel1.name} $${SERVER_COST} → ×3.<br>
-    ${currentTheme.buildingLevel2.emoji} ${currentTheme.buildingLevel2.name} $${DATACENTER_COST} → ×4.<br>
-    🏦 Залог 50%, выкуп 60%.<br>
-    📊 STATS — балансы, вопросы, обмен.<br>
-    💾 Сохранение между ходами.
-  </div>`);
+
+  openDialog(
+    "// HELP.md",
+    `<div class="modal-info">
+      <strong>Цель:</strong> остаться единственным игроком
+      без банкротства.<br><br>
+
+      🎲 ROLL — бросить кубик.<br>
+      ⏭ SKIP — пропустить ход за $${SKIP_COST}.<br>
+      🚀 Прохождение старта — +$${START_BONUS}.<br><br>
+
+      💼 Свободную компанию можно купить либо получить
+      через викторину.<br>
+      ✓ Верный ответ — компания бесплатно.<br>
+      ✗ Неверный ответ — компания за 150% цены.<br><br>
+
+      🚨 На чужой компании нужно заплатить аренду.
+      Пентест: верный ответ уменьшает её вдвое,
+      неверный — удваивает.<br><br>
+
+      🌟 Полный сектор даёт аренду ×2.<br>
+      🏠 Дом стоит $${HOUSE_COST}: аренда ×3 от базовой.<br>
+      🏨 Отель стоит $${HOTEL_COST}: аренда ×4 от базовой.<br>
+      Строительство доступно при попадании на свою
+      компанию полного незаложенного сектора.<br><br>
+
+      🏦 Нажми на свою компанию на поле или в списке:
+      залог даёт 50% цены, выкуп стоит 60%.
+      Заложенная компания не приносит аренду
+      и не участвует в монополии.<br><br>
+
+      💳 При долге предложен залог компаний.
+      Если его недостаточно — банкротство.<br>
+      ⚔️ DDoS блокирует аренду на следующие два хода.<br><br>
+
+      💾 Сохранение выполняется между ходами.
+      LOAD загружает последнюю сохранённую позицию.<br>
+      📊 STATS показывает балансы и имущество.
+    </div>`
+  );
 }
+
 function showGameScreen() {
   $("menu-screen").classList.remove("active");
   $("game-screen").classList.add("active");
-  $("game-title").textContent = currentTheme.title;
-  $("game-subtitle").textContent = currentTheme.subtitle;
-  $("game-title-2").textContent = currentTheme.title;
-  document.body.dataset.theme = currentTheme.id;
 }
+
 function startGame() {
   try {
     stopSession();
+
     const players = Array.from({ length: numPlayers }, (_, i) => ({
-      id: i, name: `P${i + 1}`, money: currentTheme.startMoney, pos: 0,
-      color: PLAYER_COLORS[i], marker: PLAYER_MARKERS[i],
-      companies: [], isAI: Boolean(playerConfigs[i].isAI), bankrupt: false
+      id: i,
+      name: `P${i + 1}`,
+      money: 1000,
+      pos: 0,
+      color: PLAYER_COLORS[i],
+      marker: PLAYER_MARKERS[i],
+      companies: [],
+      isAI: Boolean(playerConfigs[i].isAI),
+      bankrupt: false
     }));
+
     state = {
-      version: SAVE_VERSION, themeId: currentTheme.id, boardSize: BOARD_SIZE, players,
-      currentPlayerIdx: 0, owners: {}, mortgagedCells: {}, buildings: {},
-      blockedCells: {}, gameLog: [], balanceHistory: Object.fromEntries(players.map(p => [p.id, [currentTheme.startMoney]])),
-      turnNumber: 1, dice1: 1, dice2: 1, diceSum: 2, phase: "ready", gameOver: false,
-      usedQuestions: {}, stats: { questionsAsked: 0, questionsCorrect: 0 }
+      version: SAVE_VERSION,
+      boardSize: BOARD_SIZE,
+      players,
+      currentPlayerIdx: 0,
+      owners: {},
+      mortgagedCells: {},
+      buildings: {},
+      blockedCells: {},
+      gameLog: [],
+      balanceHistory: Object.fromEntries(
+        players.map(player => [player.id, [1000]])
+      ),
+      turnNumber: 1,
+      diceValue: 1,
+      phase: "ready",
+      gameOver: false
     };
+
     showGameScreen();
     buildBoard();
-    addLog(`🎮 ${currentTheme.title}: игра началась! Игроков: ${numPlayers}.`);
+
+    addLog(`🎮 Игра началась! Игроков: ${numPlayers}.`);
     updateUI();
     drawInitialDice();
+
     saveGame(true);
     scheduleAI();
-  } catch (e) { reportError(e); }
+  } catch (error) {
+    reportError(error);
+  }
 }
+
 function restartGame() {
   if (state) {
     numPlayers = state.players.length;
-    state.players.forEach((p, i) => { playerConfigs[i].isAI = p.isAI; });
+
+    state.players.forEach((player, i) => {
+      playerConfigs[i].isAI = player.isAI;
+    });
   }
+
   startGame();
 }
+
 function backToMenu() {
   stopSession();
   state = null;
+
   $("game-screen").classList.remove("active");
   $("menu-screen").classList.add("active");
-  document.body.dataset.theme = currentTheme.id;
-  renderThemeSelector();
+
+  document.querySelectorAll(".num-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      Number(button.dataset.num) === numPlayers
+    );
+  });
+
   renderPlayerConfig();
   refreshLoadButton();
 }
 
-// ==================== ПОЛЕ ====================
+// ==================== ПОЛЕ И ИНТЕРФЕЙС ====================
+
 function buildBoard() {
-  if (GRID_POSITIONS.length !== BOARD_SIZE) throw new Error(`Размер поля не совпадает: ${BOARD_SIZE} vs ${GRID_POSITIONS.length}.`);
+  if (GRID_POSITIONS.length !== BOARD_SIZE) {
+    throw new Error(
+      `Размер поля не совпадает: клеток ${BOARD_SIZE}, ` +
+      `позиций ${GRID_POSITIONS.length}.`
+    );
+  }
+
   const board = $("board");
   board.innerHTML = "";
+
   BOARD_DATA.forEach((data, idx) => {
     const [col, row] = GRID_POSITIONS[idx];
     const cell = document.createElement("div");
+
     cell.id = `cell-${idx}`;
     cell.dataset.cell = String(idx);
-    cell.className = `cell ${data.type === "company" ? "company" : "service"}`;
-    if (data.group) cell.dataset.group = data.group;
+    cell.className = `cell ${
+      data.type === "company" ? "company" : "service"
+    }`;
+
     cell.style.gridColumn = String(col + 1);
     cell.style.gridRow = String(row + 1);
+
     cell.innerHTML = `
-      ${data.type === "company" ? `<div class="cell-color" style="background:${data.color}"></div>` : ""}
-      <div class="cell-name">
-        ${data.type === "company" ? `<span class="diff-badge">${difficultyBadge(data.difficulty || 1)}</span>` : ""}
-        ${escapeHTML(data.name)}
-      </div>
-      ${data.type === "company" ? `<div class="cell-price">$${data.price}</div>` : ""}
+      ${data.type === "company" ? `
+        <div
+          class="cell-color"
+          style="background:${data.color}"
+        ></div>
+      ` : ""}
+
+      <div class="cell-name">${escapeHTML(data.name)}</div>
+
+      ${data.type === "company" ? `
+        <div class="cell-price">$${data.price}</div>
+      ` : ""}
+
       <div class="cell-owner"></div>
       <div class="cell-buildings"></div>
       <div class="cell-tokens"></div>
     `;
+
     board.appendChild(cell);
   });
 }
+
 function renderPanels() {
   if (!state) return;
-  const left = $("left-panel"), right = $("right-panel");
-  left.innerHTML = ""; right.innerHTML = "";
+
+  const left = $("left-panel");
+  const right = $("right-panel");
+
+  left.innerHTML = "";
+  right.innerHTML = "";
+
   const half = Math.ceil(state.players.length / 2);
-  state.players.forEach((p, i) => {
+
+  state.players.forEach((player, index) => {
     const card = document.createElement("div");
-    const isActive = i === state.currentPlayerIdx && !p.bankrupt && !state.gameOver;
-    card.className = ["player-card", isActive ? "active" : "", p.bankrupt ? "bankrupt" : ""].filter(Boolean).join(" ");
-    card.style.borderColor = p.color;
-    const companies = p.companies.length
-      ? p.companies.map(ci => `
-          <button type="button" class="asset-btn ${state.mortgagedCells[ci] ? "mortgaged" : ""}" data-asset="${ci}" style="border-left:3px solid ${BOARD_DATA[ci].color}">
-            ${state.mortgagedCells[ci] ? "🔒" : "·"} ${escapeHTML(BOARD_DATA[ci].name)}
-          </button>`).join("")
+
+    const isActive =
+      index === state.currentPlayerIdx &&
+      !player.bankrupt &&
+      !state.gameOver;
+
+    card.className = [
+      "player-card",
+      isActive ? "active" : "",
+      player.bankrupt ? "bankrupt" : ""
+    ].filter(Boolean).join(" ");
+
+    card.style.borderColor = player.color;
+
+    const companies = player.companies.length
+      ? player.companies.map(ci => `
+          <button
+            type="button"
+            class="asset-btn ${
+              state.mortgagedCells[ci] ? "mortgaged" : ""
+            }"
+            data-asset="${ci}"
+          >
+            ${state.mortgagedCells[ci] ? "🔒" : "·"}
+            ${escapeHTML(BOARD_DATA[ci].name)}
+          </button>
+        `).join("")
       : "—";
-    const monopolies = GROUPS.filter(g => checkMonopoly(p.id, g));
-    const totalGroups = GROUPS.length;
-    const progress = totalGroups ? (monopolies.length / totalGroups) * 100 : 0;
+
+    const monopolies = Object.keys(SECTOR_COUNTS)
+      .filter(sector => checkMonopoly(player.id, sector));
+
     card.innerHTML = `
       <div class="badge">&gt; ACTIVE &lt;</div>
-      <div class="p-name" style="color:${p.color}">${p.marker} ${escapeHTML(p.name)} ${p.isAI ? "[AI]" : ""}</div>
-      <div class="p-money ${p.money < 0 ? "negative" : ""}">${p.bankrupt ? "БАНКРОТ" : `$${p.money}`}</div>
-      <div class="mono-progress"><div class="mono-progress-bar" style="width:${progress}%"></div></div>
+
+      <div class="p-name" style="color:${player.color}">
+        ${player.marker} ${escapeHTML(player.name)}
+        ${player.isAI ? "[AI]" : ""}
+      </div>
+
+      <div class="p-money ${player.money < 0 ? "negative" : ""}">
+        ${player.bankrupt ? "БАНКРОТ" : `$${player.money}`}
+      </div>
+
       <div class="p-section">// COMPANIES</div>
       <div class="p-list">${companies}</div>
+
       <div class="p-section">// MONOPOLIES</div>
-      <div class="p-list">${monopolies.length ? monopolies.map(g => `<div style="color:${BOARD_DATA.find(c=>c.group===g).color}">★ ${escapeHTML(g)}</div>`).join("") : "—"}</div>
+      <div class="p-list">
+        ${monopolies.length
+          ? monopolies.map(sector => `
+              <div style="color:#ffcc00">
+                ★ ${escapeHTML(sector)}
+              </div>
+            `).join("")
+          : "—"}
+      </div>
     `;
-    (i < half ? left : right).appendChild(card);
+
+    (index < half ? left : right).appendChild(card);
   });
 }
+
 function updateControls() {
   if (!state) return;
-  const p = currentPlayer();
-  const ready = state.phase === "ready" && !state.gameOver;
-  const human = ready && p && !p.isAI && !p.bankrupt;
-  $("roll-btn").disabled = !human;
-  $("skip-btn").disabled = !human;
+
+  const player = currentPlayer();
+
+  const ready =
+    state.phase === "ready" &&
+    !state.gameOver;
+
+  const humanTurn =
+    ready &&
+    player &&
+    !player.isAI &&
+    !player.bankrupt;
+
+  $("roll-btn").disabled = !humanTurn;
+  $("skip-btn").disabled = !humanTurn;
+
   $("stats-btn").disabled = !ready;
   $("help-game-btn").disabled = !ready;
   $("save-btn").disabled = !ready;
-  const tradeBtn = $("trade-btn");
-  if (tradeBtn) tradeBtn.disabled = !human;
 }
+
 function updateUI() {
   if (!state) return;
-  const p = currentPlayer();
-  if (p) {
-    $("turn-info").textContent = state.gameOver ? "> GAME OVER"
-      : `> T${state.turnNumber} | ${p.marker} ${p.name}` + (p.isAI ? " [AI]" : "") + ` | 🎲${state.diceSum}`;
-    $("turn-info").style.color = p.color;
+
+  const player = currentPlayer();
+
+  if (player) {
+    $("turn-info").textContent = state.gameOver
+      ? "> GAME OVER"
+      : `> T${state.turnNumber} | ${player.marker} ${player.name}` +
+        (player.isAI ? " [AI]" : "");
+
+    $("turn-info").style.color = player.color;
   }
+
   renderPanels();
+
   BOARD_DATA.forEach((data, idx) => {
     const cell = $(`cell-${idx}`);
     if (!cell) return;
-    cell.querySelector(".cell-tokens").textContent = state.players.filter(x => !x.bankrupt && x.pos === idx).map(x => x.marker).join("");
-    const b = state.buildings[idx] || { houses: 0, hotels: 0 };
-    cell.querySelector(".cell-buildings").textContent = b.hotels ? currentTheme.buildingLevel2.emoji : b.houses ? currentTheme.buildingLevel1.emoji : "";
+
+    cell.querySelector(".cell-tokens").textContent = state.players
+      .filter(item => !item.bankrupt && item.pos === idx)
+      .map(item => item.marker)
+      .join("");
+
+    const buildings = state.buildings[idx] || {
+      houses: 0,
+      hotels: 0
+    };
+
+    cell.querySelector(".cell-buildings").textContent =
+      buildings.hotels ? "🏨" : buildings.houses ? "🏠" : "";
+
     const owner = getPlayer(getCellOwnerId(idx));
     const mortgaged = Boolean(state.mortgagedCells[idx]);
     const blocked = isCellBlocked(idx);
+
     cell.classList.toggle("blocked", blocked);
-    cell.classList.toggle("mortgaged", mortgaged);
-    const ol = cell.querySelector(".cell-owner");
+
+    const ownerLabel = cell.querySelector(".cell-owner");
+
     if (owner) {
       cell.style.borderColor = owner.color;
-      cell.style.background = mortgaged ? "#1a1a1a" : "#1a2129";
-      cell.style.opacity = mortgaged ? "0.7" : "1";
-      ol.textContent = `${owner.name}${mortgaged ? " 🔒" : ""}${blocked ? " ⚔️" : ""}`;
-      ol.style.color = owner.color;
+      cell.style.background = mortgaged ? "#1f1418" : "#1a2129";
+
+      ownerLabel.textContent =
+        `${owner.name}${mortgaged ? " 🔒" : ""}` +
+        `${blocked ? " ⚔️" : ""}`;
+
+      ownerLabel.style.color = owner.color;
     } else {
       cell.style.borderColor = "#21262d";
-      cell.style.background = data.type === "company" ? "#141a21" : "#1a2129";
-      cell.style.opacity = "1";
-      ol.textContent = data.type === "company" ? "free" : "";
-      ol.style.color = "#6e7681";
+      cell.style.background =
+        data.type === "company" ? "#141a21" : "#1a2129";
+
+      ownerLabel.textContent =
+        data.type === "company" ? "free" : "";
+
+      ownerLabel.style.color = "#6e7681";
     }
+
     cell.title = data.type === "company"
-      ? `${data.name} [${data.group}]: $${data.price}, аренда $${getRent(idx)}`
+      ? `${data.name}: цена $${data.price}, аренда $${getRent(idx)}`
       : data.name;
   });
+
   renderLog();
   updateControls();
 }
+
 function renderLog() {
   if (!state) return;
-  $("log").innerHTML = state.gameLog.slice(-12).map(m => `<div>${escapeHTML(m)}</div>`).join("");
+
+  $("log").innerHTML = state.gameLog
+    .slice(-12)
+    .map(message => `<div>${escapeHTML(message)}</div>`)
+    .join("");
+
   $("log").scrollTop = $("log").scrollHeight;
 }
-function addLog(m) {
+
+function addLog(message) {
   if (!state) return;
-  state.gameLog.push(m);
-  if (state.gameLog.length > 100) state.gameLog.shift();
+
+  state.gameLog.push(message);
+
+  if (state.gameLog.length > 100) {
+    state.gameLog.shift();
+  }
+
   renderLog();
-  if (m.includes("🌟")) showToast(m, "success");
-  if (m.includes("💀")) showToast(m, "error");
 }
 
 // ==================== СОБСТВЕННОСТЬ ====================
+
 function getCellOwnerId(idx) {
   if (!state) return null;
-  return Object.prototype.hasOwnProperty.call(state.owners, idx) ? state.owners[idx] : null;
+
+  return Object.prototype.hasOwnProperty.call(state.owners, idx)
+    ? state.owners[idx]
+    : null;
 }
-function checkMonopoly(pid, group) {
-  const p = getPlayer(pid), req = GROUP_COUNTS[group];
-  if (!p || p.bankrupt || !req) return false;
-  const owned = p.companies.filter(ci =>
-    BOARD_DATA[ci].group === group && !state.mortgagedCells[ci]).length;
-  return owned === req;
+
+function checkMonopoly(playerId, sector) {
+  const player = getPlayer(playerId);
+  const required = SECTOR_COUNTS[sector];
+
+  if (!player || player.bankrupt || !required) {
+    return false;
+  }
+
+  const owned = player.companies.filter(ci =>
+    BOARD_DATA[ci].sector === sector &&
+    !state.mortgagedCells[ci]
+  ).length;
+
+  return owned === required;
 }
-function isCellBlocked(idx) { return Boolean(state && state.blockedCells[idx] > state.turnNumber); }
+
+function isCellBlocked(idx) {
+  return Boolean(
+    state &&
+    state.blockedCells[idx] > state.turnNumber
+  );
+}
+
 function getRent(idx) {
   const cell = BOARD_DATA[idx];
-  if (!state || !cell || cell.type !== "company" || state.mortgagedCells[idx] || isCellBlocked(idx)) return 0;
-  const oid = getCellOwnerId(idx);
-  if (oid === null) return 0;
-  const b = state.buildings[idx] || { houses: 0, hotels: 0 };
-  if (b.hotels) return cell.rent * 4;
-  if (b.houses) return cell.rent * 3;
-  return checkMonopoly(oid, cell.group) ? cell.rent * 2 : cell.rent;
+
+  if (
+    !state ||
+    !cell ||
+    cell.type !== "company" ||
+    state.mortgagedCells[idx] ||
+    isCellBlocked(idx)
+  ) {
+    return 0;
+  }
+
+  const ownerId = getCellOwnerId(idx);
+  if (ownerId === null) return 0;
+
+  const buildings = state.buildings[idx] || {
+    houses: 0,
+    hotels: 0
+  };
+
+  if (buildings.hotels) return cell.rent * 4;
+  if (buildings.houses) return cell.rent * 3;
+
+  return checkMonopoly(ownerId, cell.sector)
+    ? cell.rent * 2
+    : cell.rent;
 }
+
 function buyCompany(player, ci, price) {
-  if (getCellOwnerId(ci) !== null) throw new Error("Эта компания уже принадлежит игроку.");
+  if (getCellOwnerId(ci) !== null) {
+    throw new Error("Эта компания уже принадлежит игроку.");
+  }
+
   player.money -= price;
   player.companies.push(ci);
   state.owners[ci] = player.id;
 }
-async function announceMonopoly(token, player, group) {
-  if (!checkMonopoly(player.id, group)) return;
+
+async function announceMonopoly(token, player, sector) {
+  if (!checkMonopoly(player.id, sector)) return;
+
   playSound("success");
-  addLog(`🌟 ${player.name} собрал группу «${group}».`);
-  await gameNotice(token, player, "🌟 МОНОПОЛИЯ!", `<div class="modal-info">
-    ${escapeHTML(player.name)} собрал группу «${escapeHTML(group)}»!<br><br>
-    Аренда без построек ×2.<br>Доступно строительство ${currentTheme.buildingLevel1.name.toLowerCase()}ов.
-  </div>`);
+  addLog(`🌟 ${player.name} собрал сектор «${sector}».`);
+
+  await gameNotice(
+    token,
+    player,
+    "🌟 МОНОПОЛИЯ!",
+    `<div class="modal-info">
+      ${escapeHTML(player.name)} собрал сектор
+      «${escapeHTML(sector)}»!<br><br>
+      Аренда без построек ×2.<br>
+      Доступно строительство при попадании на свои компании.
+    </div>`
+  );
 }
+
 function mortgageCompany(player, ci) {
-  if (getCellOwnerId(ci) !== player.id || state.mortgagedCells[ci]) return;
-  const v = Math.floor(BOARD_DATA[ci].price * 0.5);
-  player.money += v;
+  if (
+    getCellOwnerId(ci) !== player.id ||
+    state.mortgagedCells[ci]
+  ) {
+    return;
+  }
+
+  const value = Math.floor(BOARD_DATA[ci].price * 0.5);
+
+  player.money += value;
   state.mortgagedCells[ci] = true;
-  addLog(`🏦 ${player.name} заложил ${BOARD_DATA[ci].name}: +$${v}.`);
+
+  addLog(
+    `🏦 ${player.name} заложил ${BOARD_DATA[ci].name}: +$${value}.`
+  );
+
   playSound("money");
 }
+
 async function manageProperty(ci) {
-  if (!state || state.phase !== "ready" || state.gameOver) return;
-  const p = currentPlayer();
-  if (!p || p.isAI || getCellOwnerId(ci) !== p.id) return;
-  const token = sessionId, cell = BOARD_DATA[ci];
+  if (!state || state.phase !== "ready" || state.gameOver) {
+    return;
+  }
+
+  const player = currentPlayer();
+
+  if (
+    !player ||
+    player.isAI ||
+    getCellOwnerId(ci) !== player.id
+  ) {
+    return;
+  }
+
+  const token = sessionId;
+  const cell = BOARD_DATA[ci];
+
   state.phase = "management";
   updateControls();
+
   try {
     const mortgaged = Boolean(state.mortgagedCells[ci]);
     const amount = Math.floor(cell.price * (mortgaged ? 0.6 : 0.5));
-    const choice = await gameDialog(token, "🏦 УПРАВЛЕНИЕ",
+
+    const choice = await gameDialog(
+      token,
+      "🏦 УПРАВЛЕНИЕ КОМПАНИЕЙ",
       `<div class="modal-info">
-        ${escapeHTML(cell.name)} <span style="color:${cell.color}">■ ${escapeHTML(cell.group)}</span><br>
-        Баланс: $${p.money}<br><br>
-        ${mortgaged ? `Стоимость выкупа: $${amount}.` : `При залоге ты получишь $${amount}.<br>Заложенная не приносит аренду.`}
+        ${escapeHTML(cell.name)}<br>
+        Баланс: $${player.money}<br><br>
+        ${mortgaged
+          ? `Стоимость выкупа: $${amount}.`
+          : `При залоге ты получишь $${amount}.<br>
+             Заложенная компания не приносит аренду
+             и не участвует в монополии.`}
       </div>`,
       [
-        { label: mortgaged ? `[ ВЫКУПИТЬ ] $${amount}` : `[ ЗАЛОЖИТЬ ] +$${amount}`, value: "confirm", kind: "primary", disabled: mortgaged && p.money < amount },
-        { label: "[ НАЗАД ]", value: "cancel" }
-      ]);
+        {
+          label: mortgaged
+            ? `[ ВЫКУПИТЬ ] $${amount}`
+            : `[ ЗАЛОЖИТЬ ] +$${amount}`,
+          value: "confirm",
+          kind: "primary",
+          disabled: mortgaged && player.money < amount
+        },
+        {
+          label: "[ НАЗАД ]",
+          value: "cancel"
+        }
+      ]
+    );
+
     if (choice === "confirm") {
-      if (mortgaged) { p.money -= amount; delete state.mortgagedCells[ci]; addLog(`🏦 ${p.name} выкупил ${cell.name}.`); playSound("money"); }
-      else mortgageCompany(p, ci);
+      if (mortgaged) {
+        player.money -= amount;
+        delete state.mortgagedCells[ci];
+
+        addLog(`🏦 ${player.name} выкупил ${cell.name}.`);
+        playSound("money");
+      } else {
+        mortgageCompany(player, ci);
+      }
     }
+
     assertSession(token);
+
     state.phase = "ready";
     updateUI();
     saveGame(true);
-  } catch (e) { reportError(e); }
+  } catch (error) {
+    reportError(error);
+  }
 }
 
-// ==================== КУБИК ====================
-function drawDiceFace(ctx, cx, cy, r, value, color) {
+// ==================== КУБИК И ДВИЖЕНИЕ ====================
+
+function drawDiceFace(ctx, cx, cy, r, value) {
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-  ctx.fillStyle = "#1f2a35"; ctx.strokeStyle = color || "#00ff88"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.rect(cx - r, cy - r, r * 2, r * 2); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "#1f2a35";
+  ctx.strokeStyle = "#00ff88";
+  ctx.lineWidth = 3;
+
+  ctx.beginPath();
+  ctx.rect(cx - r, cy - r, r * 2, r * 2);
+  ctx.fill();
+  ctx.stroke();
+
   const dots = {
-    1: [[0, 0]], 2: [[-0.5, -0.5], [0.5, 0.5]], 3: [[-0.5, -0.5], [0, 0], [0.5, 0.5]],
+    1: [[0, 0]],
+    2: [[-0.5, -0.5], [0.5, 0.5]],
+    3: [[-0.5, -0.5], [0, 0], [0.5, 0.5]],
     4: [[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]],
     5: [[-0.5, -0.5], [0.5, -0.5], [0, 0], [-0.5, 0.5], [0.5, 0.5]],
     6: [[-0.5, -0.6], [0.5, -0.6], [-0.5, 0], [0.5, 0], [-0.5, 0.6], [0.5, 0.6]]
   }[value] || [];
-  ctx.fillStyle = color || "#00ff88";
-  dots.forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(cx + dx * r, cy + dy * r, 6, 0, Math.PI * 2); ctx.fill(); });
-}
-function drawInitialDice() {
-  const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#00ff88";
-  [["dice1", "dice-canvas-1"], ["dice2", "dice-canvas-2"]].forEach(([key, id]) => {
-    const c = $(id);
-    if (!c) return;
-    const ctx = c.getContext("2d");
-    if (ctx) drawDiceFace(ctx, 30, 30, 24, state?.[key] || 1, accent);
+
+  ctx.fillStyle = "#00ff88";
+
+  dots.forEach(([dx, dy]) => {
+    ctx.beginPath();
+    ctx.arc(
+      cx + dx * r,
+      cy + dy * r,
+      6,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
   });
 }
+
+function drawInitialDice() {
+  const ctx = $("dice-canvas").getContext("2d");
+
+  if (ctx) {
+    drawDiceFace(ctx, 50, 50, 40, state?.diceValue || 1);
+  }
+}
+
 async function animateDice(token) {
-  const accent = getComputedStyle(document.body).getPropertyValue("--accent").trim() || "#00ff88";
-  const c1 = $("dice-canvas-1"), c2 = $("dice-canvas-2");
-  if (!c1 || !c2) { await wait(300, token); return; }
-  const ctx1 = c1.getContext("2d"), ctx2 = c2.getContext("2d");
-  c1.classList.add("rolling"); c2.classList.add("rolling");
-  for (let f = 0; f < 14; f++) {
+  const canvas = $("dice-canvas");
+  const ctx = canvas.getContext("2d");
+
+  if (!ctx) {
+    await wait(200, token);
+    return;
+  }
+
+  for (let frame = 0; frame < 14; frame++) {
     assertSession(token);
-    drawDiceFace(ctx1, 30, 30, 24, Math.floor(Math.random() * 6) + 1, accent);
-    drawDiceFace(ctx2, 30, 30, 24, Math.floor(Math.random() * 6) + 1, accent);
-    if (f % 4 === 0) playSound("dice");
+
+    drawDiceFace(
+      ctx,
+      50,
+      50,
+      40,
+      Math.floor(Math.random() * 6) + 1
+    );
+
+    if (frame % 4 === 0) {
+      playSound("dice");
+    }
+
     await wait(50, token);
   }
-  c1.classList.remove("rolling"); c2.classList.remove("rolling");
-  drawDiceFace(ctx1, 30, 30, 24, state.dice1, accent);
-  drawDiceFace(ctx2, 30, 30, 24, state.dice2, accent);
+
+  drawDiceFace(ctx, 50, 50, 40, state.diceValue);
   playSound("roll");
+
   await wait(180, token);
 }
+
 async function movePlayer(token, player, steps) {
-  for (let s = 0; s < steps; s++) {
+  for (let step = 0; step < steps; step++) {
     assertSession(token);
+
     player.pos = (player.pos + 1) % BOARD_SIZE;
-    if (player.pos === 0) { player.money += START_BONUS; addLog(`🚀 ${player.name} прошёл старт: +$${START_BONUS}.`); playSound("success"); }
+
+    if (player.pos === 0) {
+      player.money += START_BONUS;
+
+      addLog(`🚀 ${player.name} прошёл старт: +$${START_BONUS}.`);
+      playSound("success");
+    }
+
     updateUI();
     await wait(90, token);
   }
+
   addLog(`📍 ${player.name} → ${BOARD_DATA[player.pos].name}`);
+
   await wait(150, token);
 }
+
 async function playTurn(asAI = false) {
-  if (!state || state.gameOver || state.phase !== "ready" || modalResolve) return;
-  const p = currentPlayer();
-  if (!p || p.bankrupt || p.isAI !== asAI) return;
-  clearTimeout(aiTimer); aiTimer = null;
+  if (
+    !state ||
+    state.gameOver ||
+    state.phase !== "ready" ||
+    modalResolve
+  ) {
+    return;
+  }
+
+  const player = currentPlayer();
+
+  if (
+    !player ||
+    player.bankrupt ||
+    player.isAI !== asAI
+  ) {
+    return;
+  }
+
+  clearTimeout(aiTimer);
+  aiTimer = null;
+
   const token = sessionId;
+
+  // Блокируем повторное нажатие сразу, а не после анимации.
   state.phase = "rolling";
-  state.dice1 = Math.floor(Math.random() * 6) + 1;
-  state.dice2 = Math.floor(Math.random() * 6) + 1;
-  state.diceSum = state.dice1 + state.dice2;
+  state.diceValue = Math.floor(Math.random() * 6) + 1;
+
   updateControls();
+
   try {
     await animateDice(token);
-    addLog(`[T${state.turnNumber}] ${p.marker} ${p.name}: 🎲${state.dice1}+${state.dice2}=${state.diceSum}.`);
+
+    addLog(
+      `[T${state.turnNumber}] ${player.marker} ` +
+      `${player.name}: выпало ${state.diceValue}.`
+    );
+
     state.phase = "moving";
-    await movePlayer(token, p, state.diceSum);
+
+    await movePlayer(token, player, state.diceValue);
+
     state.phase = "resolving";
-    await handleCell(token, p, p.pos);
+
+    await handleCell(token, player, player.pos);
+
     assertSession(token);
-    if (!await settleDebts(token)) return;
+
+    if (!await settleDebts(token)) {
+      return;
+    }
+
     assertSession(token);
-    if (p.isAI) await maybeAITrade(token);
     finishTurn();
-  } catch (e) { reportError(e); }
+  } catch (error) {
+    reportError(error);
+  }
 }
+
 function scheduleAI(delay = 700) {
-  clearTimeout(aiTimer); aiTimer = null;
-  if (!state || state.gameOver || state.phase !== "ready" || !currentPlayer()?.isAI) return;
+  clearTimeout(aiTimer);
+  aiTimer = null;
+
+  if (
+    !state ||
+    state.gameOver ||
+    state.phase !== "ready" ||
+    !currentPlayer()?.isAI
+  ) {
+    return;
+  }
+
   const token = sessionId;
+
   aiTimer = setTimeout(() => {
     aiTimer = null;
-    if (token !== sessionId || !state || state.gameOver || state.phase !== "ready" || !currentPlayer()?.isAI) return;
-    if (modalResolve) { scheduleAI(300); return; }
+
+    if (
+      token !== sessionId ||
+      !state ||
+      state.gameOver ||
+      state.phase !== "ready" ||
+      !currentPlayer()?.isAI
+    ) {
+      return;
+    }
+
+    // Бот не должен заменять открытое окно справки/статистики.
+    if (modalResolve) {
+      scheduleAI(300);
+      return;
+    }
+
     void playTurn(true);
   }, delay);
 }
 
+// ==================== ВИКТОРИНА ====================
+
+async function askQuestion(token, cell) {
+  const options = cell.opts.map(option => `
+    <label>
+      <input
+        type="radio"
+        name="quiz-answer"
+        value="${escapeHTML(option[0])}"
+      >
+      ${escapeHTML(option)}
+    </label>
+  `).join("");
+
+  const answer = await gameDialog(
+    token,
+    "🧠 ВОПРОС",
+    `<div
+       class="modal-color-bar"
+       style="background:${cell.color}"
+     ></div>
+
+     <div class="quiz-question">
+       ${escapeHTML(cell.q)}
+     </div>
+
+     <div class="quiz-options">${options}</div>
+     <div id="quiz-warning" class="modal-warning"></div>`,
+    [
+      {
+        label: "[ ОТВЕТИТЬ ]",
+        kind: "primary",
+        value: () => {
+          const selected = document.querySelector(
+            'input[name="quiz-answer"]:checked'
+          );
+
+          if (!selected) {
+            $("quiz-warning").textContent =
+              "Сначала выбери вариант ответа.";
+
+            return undefined;
+          }
+
+          return selected.value;
+        }
+      },
+      {
+        label: "[ ОТМЕНА ]",
+        value: null
+      }
+    ]
+  );
+
+  return answer === null ? null : answer === cell.ans;
+}
+
+function correctAnswer(cell) {
+  return cell.opts.find(option => option[0] === cell.ans) || "?";
+}
+
 // ==================== КОМПАНИИ ====================
+
 async function handleCompany(token, player, ci, cell) {
   const ownerId = getCellOwnerId(ci);
+
+  // Свободная компания.
   if (ownerId === null) {
     if (player.isAI) {
-      if (player.money >= cell.price + 200) {
-        buyCompany(player, ci, cell.price); playSound("buy"); addLog(`💼 ${player.name} купил ${cell.name}.`);
-        await announceMonopoly(token, player, cell.group);
+      if (player.money >= cell.price + 100) {
+        buyCompany(player, ci, cell.price);
+
+        playSound("buy");
+        addLog(`💼 ${player.name} купил ${cell.name}.`);
+
+        await announceMonopoly(token, player, cell.sector);
       } else {
-        addLog(`🔨 ${cell.name} → аукцион (бот отказался).`);
-        await runAuction(token, player, ci, cell);
+        addLog(`⏭ ${player.name} пропустил ${cell.name}.`);
       }
+
       return;
     }
+
     await showPurchaseDialog(token, player, ci, cell);
     return;
   }
+
+  // Своя компания.
   if (ownerId === player.id) {
     if (state.mortgagedCells[ci]) {
       const cost = Math.floor(cell.price * 0.6);
-      if (player.isAI) { if (player.money >= cost + 200) { player.money -= cost; delete state.mortgagedCells[ci]; addLog(`🏦 ${player.name} выкупил ${cell.name}.`); } return; }
-      const choice = await gameDialog(token, "🏦 ВЫКУП",
-        `<div class="modal-info">${escapeHTML(cell.name)}<br>Выкуп: $${cost}<br>Баланс: $${player.money}</div>`,
+
+      if (player.isAI) {
+        if (player.money >= cost + 200) {
+          player.money -= cost;
+          delete state.mortgagedCells[ci];
+
+          addLog(`🏦 ${player.name} выкупил ${cell.name}.`);
+        }
+
+        return;
+      }
+
+      const choice = await gameDialog(
+        token,
+        "🏦 ВЫКУП",
+        `<div class="modal-info">
+          ${escapeHTML(cell.name)}<br>
+          Выкуп: $${cost}<br>
+          Баланс: $${player.money}
+        </div>`,
         [
-          { label: `[ ВЫКУПИТЬ ] $${cost}`, value: "buyback", kind: "primary", disabled: player.money < cost },
-          { label: "[ ПРОПУСТИТЬ ]", value: "skip" }
-        ]);
-      if (choice === "buyback") { player.money -= cost; delete state.mortgagedCells[ci]; playSound("money"); addLog(`🏦 ${player.name} выкупил ${cell.name}.`); }
+          {
+            label: `[ ВЫКУПИТЬ ] $${cost}`,
+            value: "buyback",
+            kind: "primary",
+            disabled: player.money < cost
+          },
+          {
+            label: "[ ПРОПУСТИТЬ ]",
+            value: "skip"
+          }
+        ]
+      );
+
+      if (choice === "buyback") {
+        player.money -= cost;
+        delete state.mortgagedCells[ci];
+
+        playSound("money");
+        addLog(`🏦 ${player.name} выкупил ${cell.name}.`);
+      }
+
       return;
     }
-    const b = state.buildings[ci] || { houses: 0, hotels: 0 };
-    if (checkMonopoly(player.id, cell.group) && !b.hotels) {
-      await showBuildDialog(token, player, ci, cell, b);
+
+    const building = state.buildings[ci] || {
+      houses: 0,
+      hotels: 0
+    };
+
+    if (
+      checkMonopoly(player.id, cell.sector) &&
+      !building.hotels
+    ) {
+      await showBuildDialog(token, player, ci, cell, building);
     } else {
       addLog(`🏠 ${player.name} на своей компании ${cell.name}.`);
     }
+
     return;
   }
-  const owner = getPlayer(ownerId), rent = getRent(ci);
-  if (!owner || owner.bankrupt || rent === 0) { addLog(`🛡 ${cell.name}: аренда не взимается.`); return; }
+
+  // Чужая компания.
+  const owner = getPlayer(ownerId);
+  const rent = getRent(ci);
+
+  if (!owner || owner.bankrupt || rent === 0) {
+    addLog(`🛡 ${cell.name}: аренда не взимается.`);
+    return;
+  }
+
   let payment = rent;
+
   if (!player.isAI) {
-    const choice = await gameDialog(token, "🚨 ЧУЖАЯ КОМПАНИЯ",
-      `<div class="modal-info">${escapeHTML(cell.name)}<br>Владелец: ${escapeHTML(owner.name)}<br>Аренда: $${rent}<br><br>Пентест: верно — $${Math.floor(rent / 2)}, неверно — $${rent * 2}.<br>Отмена вопроса — обычная аренда.</div>`,
+    const choice = await gameDialog(
+      token,
+      "🚨 ЧУЖАЯ КОМПАНИЯ",
+      `<div class="modal-info">
+        ${escapeHTML(cell.name)}<br>
+        Владелец: ${escapeHTML(owner.name)}<br>
+        Аренда: $${rent}<br><br>
+        Пентест: верно — $${Math.floor(rent / 2)},
+        неверно — $${rent * 2}.<br>
+        Отмена вопроса — обычная аренда.
+      </div>`,
       [
-        { label: "[ ПЕНТЕСТ ]", value: "pentest", kind: "primary" },
-        { label: `[ ЗАПЛАТИТЬ ] $${rent}`, value: "pay" }
-      ]);
+        {
+          label: "[ ПЕНТЕСТ ]",
+          value: "pentest",
+          kind: "primary"
+        },
+        {
+          label: `[ ЗАПЛАТИТЬ ] $${rent}`,
+          value: "pay"
+        }
+      ]
+    );
+
     if (choice === "pentest") {
       const result = await askQuestion(token, cell);
-      if (result && result.correct === true) { payment = Math.floor(rent / 2); playSound("success"); }
-      else if (result && result.correct === false) {
-        payment = rent * 2; playSound("error");
-        await gameDialog(token, "✗ ПЕНТЕСТ НЕ ПРОЙДЕН",
-          `<div class="modal-info">Аренда: $${payment}<br>Правильный ответ: ${escapeHTML(correctAnswer(result.question))}</div>`);
+
+      if (result === true) {
+        payment = Math.floor(rent / 2);
+        playSound("success");
+      } else if (result === false) {
+        payment = rent * 2;
+        playSound("error");
+
+        await gameDialog(
+          token,
+          "✗ ПЕНТЕСТ НЕ ПРОЙДЕН",
+          `<div class="modal-info">
+            Аренда: $${payment}<br>
+            Правильный ответ:
+            ${escapeHTML(correctAnswer(cell))}
+          </div>`
+        );
       }
     }
   }
+
   player.money -= payment;
   owner.money += payment;
-  addLog(`💸 ${player.name} → ${owner.name}: $${payment} за ${cell.name}.`);
+
+  addLog(
+    `💸 ${player.name} → ${owner.name}: $${payment} ` +
+    `за ${cell.name}.`
+  );
 }
+
 async function showPurchaseDialog(token, player, ci, cell) {
   const penalty = Math.floor(cell.price * 1.5);
-  const choice = await gameDialog(token, "💼 СВОБОДНАЯ КОМПАНИЯ",
-    `<div class="modal-color-bar" style="background:${cell.color}"></div>
+
+  const choice = await gameDialog(
+    token,
+    "💼 СВОБОДНАЯ КОМПАНИЯ",
+    `<div
+       class="modal-color-bar"
+       style="background:${cell.color}"
+     ></div>
+
      <div class="modal-info">
-       ${escapeHTML(cell.name)} ${difficultyBadge(cell.difficulty || 1)} <span style="color:${cell.color}">■ ${escapeHTML(cell.group)}</span><br>
-       Цена: $${cell.price}<br>Базовая аренда: $${cell.rent}<br>Баланс: $${player.money}
+       ${escapeHTML(cell.name)}<br>
+       Цена: $${cell.price}<br>
+       Базовая аренда: $${cell.rent}<br>
+       Сектор: ${escapeHTML(cell.sector)}<br>
+       Баланс: $${player.money}
      </div>
-     <div class="modal-warning">Викторина: верно — бесплатно. Неверно — покупка за $${penalty}.</div>`,
+
+     <div class="modal-warning">
+       Викторина: верно — бесплатно.
+       Неверно — покупка за $${penalty}.
+     </div>`,
     [
-      { label: `[ КУПИТЬ ] $${cell.price}`, value: "buy", kind: "primary", disabled: player.money < cell.price },
-      { label: "[ ВИКТОРИНА ]", value: "quiz", kind: "primary" },
-      { label: "[ 🔨 АУКЦИОН ]", value: "auction", kind: "primary" },
-      { label: "[ ПРОПУСТИТЬ ]", value: "skip" }
-    ]);
+      {
+        label: `[ КУПИТЬ ] $${cell.price}`,
+        value: "buy",
+        kind: "primary",
+        disabled: player.money < cell.price
+      },
+      {
+        label: "[ ВИКТОРИНА ]",
+        value: "quiz",
+        kind: "primary"
+      },
+      {
+        label: "[ ПРОПУСТИТЬ ]",
+        value: "skip"
+      }
+    ]
+  );
+
   if (choice === "buy") {
-    buyCompany(player, ci, cell.price); playSound("buy");
+    buyCompany(player, ci, cell.price);
+
+    playSound("buy");
     addLog(`💼 ${player.name} купил ${cell.name} за $${cell.price}.`);
-    await announceMonopoly(token, player, cell.group); return;
+
+    await announceMonopoly(token, player, cell.sector);
+    return;
   }
-  if (choice === "auction") { await runAuction(token, player, ci, cell); return; }
-  if (choice !== "quiz") { addLog(`⏭ ${player.name} пропустил ${cell.name}.`); return; }
+
+  if (choice !== "quiz") {
+    addLog(`⏭ ${player.name} пропустил ${cell.name}.`);
+    return;
+  }
+
   const result = await askQuestion(token, cell);
-  if (!result) { addLog(`⏭ ${player.name} отменил викторину.`); return; }
-  state.stats.questionsAsked++;
-  if (result.correct) state.stats.questionsCorrect++;
-  const cost = result.correct ? 0 : penalty;
+
+  if (result === null) {
+    addLog(`⏭ ${player.name} отменил викторину.`);
+    return;
+  }
+
+  const cost = result ? 0 : penalty;
+
   buyCompany(player, ci, cost);
-  playSound(result.correct ? "success" : "error");
-  addLog(result.correct ? `🎉 ${player.name} получил ${cell.name} бесплатно.` : `❌ ${player.name} получил ${cell.name} за $${cost}.`);
+  playSound(result ? "success" : "error");
+
+  addLog(
+    result
+      ? `🎉 ${player.name} получил ${cell.name} бесплатно.`
+      : `❌ ${player.name} получил ${cell.name} за $${cost}.`
+  );
+
   updateUI();
-  await gameDialog(token, result.correct ? "✓ ВЕРНО!" : "✗ ОШИБКА",
-    `<div class="modal-info">${escapeHTML(cell.name)} теперь принадлежит тебе.<br>Стоимость: $${cost}.${result.correct ? "" : `<br>Правильный ответ: ${escapeHTML(correctAnswer(result.question))}`}</div>`);
-  await announceMonopoly(token, player, cell.group);
+
+  await gameDialog(
+    token,
+    result ? "✓ ВЕРНО!" : "✗ ОШИБКА",
+    `<div class="modal-info">
+      ${escapeHTML(cell.name)} теперь принадлежит тебе.<br>
+      Стоимость: $${cost}.
+      ${result ? "" : `
+        <br>Правильный ответ:
+        ${escapeHTML(correctAnswer(cell))}
+      `}
+    </div>`
+  );
+
+  await announceMonopoly(token, player, cell.sector);
 }
+
 async function showBuildDialog(token, player, ci, cell, building) {
-  const hotel = building.houses === 1, cost = hotel ? DATACENTER_COST : SERVER_COST;
-  const bName = hotel ? currentTheme.buildingLevel2.name : currentTheme.buildingLevel1.name;
-  const bEmoji = hotel ? currentTheme.buildingLevel2.emoji : currentTheme.buildingLevel1.emoji;
+  const hotel = building.houses === 1;
+  const cost = hotel ? HOTEL_COST : HOUSE_COST;
+
   if (player.isAI) {
     const reserve = hotel ? 300 : 200;
+
     if (player.money >= cost + reserve) {
       player.money -= cost;
-      state.buildings[ci] = { houses: 1, hotels: hotel ? 1 : 0 };
-      addLog(`${bEmoji} ${player.name}: ${cell.name}.`);
+
+      state.buildings[ci] = {
+        houses: 1,
+        hotels: hotel ? 1 : 0
+      };
+
+      addLog(
+        `${hotel ? "🏨" : "🏠"} ${player.name}: ${cell.name}.`
+      );
     }
+
     return;
   }
-  const choice = await gameDialog(token, "🏗 РАЗВИТИЕ",
-    `<div class="modal-info">${escapeHTML(cell.name)}<br>Текущая аренда: $${getRent(ci)}<br>Баланс: $${player.money}<br><br>${bName} стоит $${cost}.<br>Новая аренда: $${cell.rent * (hotel ? 4 : 3)}.</div>`,
-    [
-      { label: `${bEmoji} [ ПОСТРОИТЬ ${bName.toUpperCase()} ] $${cost}`, value: "build", kind: "primary", disabled: player.money < cost },
-      { label: "[ ПРОПУСТИТЬ ]", value: "skip" }
-    ]);
-  if (choice === "build") {
-    player.money -= cost;
-    state.buildings[ci] = { houses: 1, hotels: hotel ? 1 : 0 };
-    playSound("buy");
-    addLog(`${bEmoji} ${player.name} построил ${bName.toLowerCase()} на ${cell.name}.`);
-  }
-}
 
-// ==================== АУКЦИОН ====================
-async function runAuction(token, initiator, ci, cell) {
-  const bidders = state.players.filter(p => !p.bankrupt && p.money >= 50 && p.id !== initiator.id);
-  if (!bidders.length) { addLog(`🔨 Аукцион ${cell.name}: нет участников.`); return; }
-  addLog(`🔨 Аукцион: ${cell.name} (старт $${Math.floor(cell.price * 0.5)}).`);
-  playSound("auction");
-  const bids = {};
-  const minBid = Math.max(50, Math.floor(cell.price * 0.5));
-  for (const bidder of bidders) {
-    const maxBid = Math.min(bidder.money, cell.price * 2);
-    if (bidder.isAI) {
-      const interest = evaluateAIBid(bidder, cell);
-      if (interest > 0) {
-        const bid = Math.min(maxBid, Math.max(minBid, Math.floor(interest)));
-        bids[bidder.id] = bid;
-        addLog(`🤖 ${bidder.name} ставит $${bid}.`);
-      }
-    } else {
-      const bid = await gameDialog(token, "🔨 АУКЦИОН",
-        `<div class="modal-info">
-          Компания: ${escapeHTML(cell.name)} <span style="color:${cell.color}">■ ${escapeHTML(cell.group)}</span><br>
-          Базовая цена: $${cell.price}<br>Базовая аренда: $${cell.rent}<br>
-          Твой баланс: $${bidder.money}<br><br>
-          Ставка (мин $${minBid}, макс $${maxBid}):
-          <input type="number" id="bid-input" min="${minBid}" max="${maxBid}" value="${minBid}" class="bid-input">
-        </div>`,
-        [
-          { label: "[ СТАВКА ]", kind: "primary", value: () => {
-              const v = parseInt($("bid-input").value, 10);
-              if (isNaN(v) || v < minBid || v > maxBid) return undefined;
-              return v;
-            } },
-          { label: "[ ПАС ]", value: 0 }
-        ]);
-      if (bid > 0) { bids[bidder.id] = bid; addLog(`💵 ${bidder.name} ставит $${bid}.`); }
-    }
-  }
-  if (!initiator.isAI && initiator.money >= minBid) {
-    const maxBid = Math.min(initiator.money, cell.price * 2);
-    const bid = await gameDialog(token, "🔨 АУКЦИОН (ты инициатор)",
-      `<div class="modal-info">
-        Компания: ${escapeHTML(cell.name)}<br>Твой баланс: $${initiator.money}<br>
-        Ставка (мин $${minBid}, макс $${maxBid}):
-        <input type="number" id="bid-input" min="${minBid}" max="${maxBid}" value="${minBid}" class="bid-input">
-      </div>`,
-      [
-        { label: "[ СТАВКА ]", kind: "primary", value: () => {
-            const v = parseInt($("bid-input").value, 10);
-            if (isNaN(v) || v < minBid || v > maxBid) return undefined;
-            return v;
-          } },
-        { label: "[ ПАС ]", value: 0 }
-      ]);
-    if (bid > 0) { bids[initiator.id] = bid; addLog(`💵 ${initiator.name} ставит $${bid}.`); }
-  }
-  const entries = Object.entries(bids).map(([id, v]) => ({ id: Number(id), v }));
-  if (!entries.length) { addLog(`🔨 Аукцион: никто не поставил.`); return; }
-  entries.sort((a, b) => b.v - a.v);
-  const winner = getPlayer(entries[0].id);
-  const price = entries[0].v;
-  if (price > winner.money) { addLog(`🔨 Аукцион: победитель не может заплатить.`); return; }
-  buyCompany(winner, ci, price);
-  playSound("success");
-  addLog(`🔨 ${winner.name} выиграл аукцион на ${cell.name} за $${price}.`);
-  await gameDialog(token, "🔨 ПОБЕДИТЕЛЬ АУКЦИОНА",
+  const choice = await gameDialog(
+    token,
+    "🏗 СТРОИТЕЛЬСТВО",
     `<div class="modal-info">
-      Компания: ${escapeHTML(cell.name)}<br>
-      Победитель: ${winner.marker} ${escapeHTML(winner.name)}<br>
-      Цена: $${price}
-    </div>`);
-  await announceMonopoly(token, winner, cell.group);
-}
-function evaluateAIBid(bidder, cell) {
-  const ownsInGroup = bidder.companies.filter(ci => BOARD_DATA[ci].group === cell.group).length;
-  const need = GROUP_COUNTS[cell.group] - ownsInGroup;
-  let value = cell.price;
-  if (need === 1) value *= 1.8;
-  else if (need === 2) value *= 1.3;
-  if (bidder.money > 1000) value *= 1.2;
-  return Math.floor(value);
-}
-
-// ==================== ОБМЕН ====================
-async function openTradeDialog(initiatorId) {
-  if (!state || state.phase !== "ready" || state.gameOver) return;
-  const initiator = getPlayer(initiatorId);
-  if (!initiator || initiator.isAI || initiator.bankrupt) return;
-  const token = sessionId;
-  state.phase = "trading";
-  updateControls();
-  try {
-    const partners = state.players.filter(p => p.id !== initiatorId && !p.bankrupt);
-    if (!partners.length) { state.phase = "ready"; updateUI(); return; }
-    const partnerId = await gameDialog(token, "🤝 ОБМЕН",
-      `<div class="modal-info">
-        С кем меняться?
-        <div class="trade-partners">${partners.map(p => `
-          <button type="button" class="trade-partner" data-pid="${p.id}" style="border-color:${p.color}">
-            ${p.marker} ${escapeHTML(p.name)} ${p.isAI ? "[AI]" : ""}
-          </button>`).join("")}
-        </div>
-      </div>`,
-      [{ label: "[ ОТМЕНА ]", value: null }]);
-    if (partnerId === null) { state.phase = "ready"; updateUI(); return; }
-    const partner = getPlayer(partnerId);
-    if (!partner) { state.phase = "ready"; updateUI(); return; }
-    const myAssets = initiator.companies.map(ci => BOARD_DATA[ci]);
-    const theirAssets = partner.companies.map(ci => BOARD_DATA[ci]);
-    const myHTML = myAssets.map(c => `<label><input type="checkbox" name="my-asset" value="${escapeHTML(c.name)}">${escapeHTML(c.name)} ($${c.price})</label>`).join("");
-    const theirHTML = theirAssets.map(c => `<label><input type="checkbox" name="their-asset" value="${escapeHTML(c.name)}">${escapeHTML(c.name)} ($${c.price})</label>`).join("");
-    const result = await gameDialog(token, "🤝 ОБМЕН",
-      `<div class="modal-info">
-        Партнёр: ${partner.marker} ${escapeHTML(partner.name)}<br><br>
-        <div class="trade-columns">
-          <div class="trade-col"><strong>Ты отдаёшь:</strong>${myAssets.length ? myHTML : "нет компаний"}</div>
-          <div class="trade-col"><strong>Ты получаешь:</strong>${theirAssets.length ? theirHTML : "нет компаний"}</div>
-        </div>
-        <div class="trade-money"><label>Доплата:</label>
-          <input type="number" id="trade-money" value="0" min="-${initiator.money}" max="${partner.money}" class="trade-money-input">
-        </div>
-      </div>`,
-      [
-        { label: "[ ПРЕДЛОЖИТЬ ]", value: "offer", kind: "primary" },
-        { label: "[ ОТМЕНА ]", value: null }
-      ]);
-    if (result !== "offer") { state.phase = "ready"; updateUI(); return; }
-    const myCompanies = [...document.querySelectorAll('input[name="my-asset"]:checked')].map(el => el.value);
-    const theirCompanies = [...document.querySelectorAll('input[name="their-asset"]:checked')].map(el => el.value);
-    const tradeMoney = parseInt($("trade-money").value, 10) || 0;
-    if (!myCompanies.length && !theirCompanies.length && tradeMoney === 0) { state.phase = "ready"; updateUI(); return; }
-    await proposeTrade(token, initiator, partner, myCompanies, theirCompanies, tradeMoney);
-    state.phase = "ready";
-    updateUI();
-  } catch (e) { reportError(e); state.phase = "ready"; updateUI(); }
-}
-async function proposeTrade(token, initiator, partner, myCompanies, theirCompanies, money) {
-  const myIdxs = myCompanies.map(name => initiator.companies.find(ci => BOARD_DATA[ci].name === name)).filter(x => x !== undefined);
-  const theirIdxs = theirCompanies.map(name => partner.companies.find(ci => BOARD_DATA[ci].name === name)).filter(x => x !== undefined);
-  if (money > initiator.money) { await gameDialog(token, "Ошибка", "Недостаточно денег."); return; }
-  if (money < 0 && Math.abs(money) > partner.money) { await gameDialog(token, "Ошибка", "У партнёра недостаточно денег."); return; }
-  if (partner.isAI) {
-    const accepted = evaluateAITrade(partner, initiator, myIdxs, theirIdxs, money);
-    if (accepted) {
-      executeTrade(initiator, partner, myIdxs, theirIdxs, money);
-      addLog(`🤝 ${partner.name} принял обмен от ${initiator.name}.`);
-      playSound("trade");
-      await gameDialog(token, "✓ ОБМЕН ПРИНЯТ", `<div class="modal-info">${escapeHTML(partner.name)} принял сделку.</div>`);
-    } else {
-      addLog(`🤝 ${partner.name} отклонил обмен.`);
-      await gameDialog(token, "✗ ОБМЕН ОТКЛОНЁН", `<div class="modal-info">${escapeHTML(partner.name)} отказал.</div>`);
-    }
-    return;
-  }
-  const myList = myIdxs.map(ci => BOARD_DATA[ci].name).join(", ") || "—";
-  const theirList = theirIdxs.map(ci => BOARD_DATA[ci].name).join(", ") || "—";
-  const moneyStr = money > 0 ? `+$${money}` : money < 0 ? `−$${Math.abs(money)}` : "$0";
-  const choice = await gameDialog(token, "🤝 ПРЕДЛОЖЕНИЕ ОБМЕНА",
-    `<div class="modal-info">
-      От: ${initiator.marker} ${escapeHTML(initiator.name)}<br><br>
-      Ты получаешь: ${escapeHTML(myList)}<br>
-      Ты отдаёшь: ${escapeHTML(theirList)}<br>
-      Доплата: ${moneyStr}
+      ${escapeHTML(cell.name)}<br>
+      Текущая аренда: $${getRent(ci)}<br>
+      Баланс: $${player.money}<br><br>
+      ${hotel ? "Отель" : "Дом"} стоит $${cost}.<br>
+      Новая аренда: $${cell.rent * (hotel ? 4 : 3)}.
     </div>`,
     [
-      { label: "[ ПРИНЯТЬ ]", value: "accept", kind: "primary" },
-      { label: "[ ОТКЛОНИТЬ ]", value: "reject" }
-    ]);
-  if (choice === "accept") {
-    executeTrade(initiator, partner, myIdxs, theirIdxs, money);
-    addLog(`🤝 ${partner.name} принял обмен от ${initiator.name}.`);
-    playSound("trade");
-  } else {
-    addLog(`🤝 ${partner.name} отклонил обмен.`);
-  }
-}
-function executeTrade(a, b, aGives, bGives, money) {
-  for (const ci of aGives) {
-    const idx = a.companies.indexOf(ci);
-    if (idx >= 0) a.companies.splice(idx, 1);
-    b.companies.push(ci);
-    state.owners[ci] = b.id;
-    delete state.mortgagedCells[ci];
-    delete state.buildings[ci];
-  }
-  for (const ci of bGives) {
-    const idx = b.companies.indexOf(ci);
-    if (idx >= 0) b.companies.splice(idx, 1);
-    a.companies.push(ci);
-    state.owners[ci] = a.id;
-    delete state.mortgagedCells[ci];
-    delete state.buildings[ci];
-  }
-  if (money > 0) { a.money -= money; b.money += money; }
-  else if (money < 0) { b.money -= Math.abs(money); a.money += Math.abs(money); }
-  updateUI();
-  saveGame(true);
-}
-function evaluateAITrade(ai, initiator, aiGives, aiReceives, money) {
-  let score = 0;
-  const aiGivesValue = aiGives.reduce((s, ci) => s + BOARD_DATA[ci].price, 0);
-  const aiReceivesValue = aiReceives.reduce((s, ci) => s + BOARD_DATA[ci].price, 0);
-  score += aiGivesValue - aiReceivesValue;
-  score -= money;
-  if (money < 0) score += Math.abs(money);
-  for (const ci of aiGives) {
-    const group = BOARD_DATA[ci].group;
-    const after = ai.companies.filter(c => c !== ci && BOARD_DATA[c].group === group).length;
-    if (after === GROUP_COUNTS[group]) score += 500;
-  }
-  for (const ci of aiReceives) {
-    const group = BOARD_DATA[ci].group;
-    const after = ai.companies.filter(c => BOARD_DATA[c].group === group).length + 1;
-    if (after === GROUP_COUNTS[group]) score -= 500;
-  }
-  return score < 0;
-}
-async function maybeAITrade(token) {
-  if (Math.random() > 0.3) return;
-  const ai = currentPlayer();
-  if (!ai || !ai.isAI || ai.bankrupt) return;
-  for (const group of GROUPS) {
-    const aiInGroup = ai.companies.filter(ci => BOARD_DATA[ci].group === group);
-    if (aiInGroup.length === GROUP_COUNTS[group] - 1) {
-      const missingCell = BOARD_DATA.findIndex((c, i) => c.group === group && !ai.companies.includes(i) && c.type === "company");
-      if (missingCell === -1) continue;
-      const ownerId = getCellOwnerId(missingCell);
-      if (ownerId === null || ownerId === ai.id) continue;
-      const owner = getPlayer(ownerId);
-      if (!owner || owner.bankrupt || owner.isAI) continue;
-      const offer = Math.floor(BOARD_DATA[missingCell].price * 1.5);
-      if (ai.money < offer) continue;
-      const choice = await gameDialog(token, "🤝 ПРЕДЛОЖЕНИЕ ОТ БОТА",
-        `<div class="modal-info">
-          ${ai.marker} ${escapeHTML(ai.name)} хочет купить ${escapeHTML(BOARD_DATA[missingCell].name)} за $${offer}.
-        </div>`,
-        [
-          { label: "[ ПРОДАТЬ ]", value: "accept", kind: "primary" },
-          { label: "[ ОТКАЗАТЬ ]", value: "reject" }
-        ]);
-      if (choice === "accept") {
-        executeTrade(owner, ai, [missingCell], [], -offer);
-        addLog(`🤝 ${owner.name} продал ${BOARD_DATA[missingCell].name} за $${offer}.`);
-        playSound("trade");
+      {
+        label: hotel
+          ? `[ ПОСТРОИТЬ ОТЕЛЬ ] $${cost}`
+          : `[ ПОСТРОИТЬ ДОМ ] $${cost}`,
+        value: "build",
+        kind: "primary",
+        disabled: player.money < cost
+      },
+      {
+        label: "[ ПРОПУСТИТЬ ]",
+        value: "skip"
       }
-      return;
-    }
+    ]
+  );
+
+  if (choice === "build") {
+    player.money -= cost;
+
+    state.buildings[ci] = {
+      houses: 1,
+      hotels: hotel ? 1 : 0
+    };
+
+    playSound("buy");
+
+    addLog(
+      `${hotel ? "🏨" : "🏠"} ${player.name} построил ` +
+      `${hotel ? "отель" : "дом"} на ${cell.name}.`
+    );
   }
 }
 
-// ==================== СПЕЦКЛЕТКИ ====================
+// ==================== СПЕЦИАЛЬНЫЕ КЛЕТКИ ====================
+
 async function moneyEvent(token, player, title, amount, description) {
   player.money += amount;
+
   playSound(amount >= 0 ? "success" : "error");
-  addLog(`${title}: ${player.name} ${amount >= 0 ? "+" : "−"}$${Math.abs(amount)}.`);
-  await gameNotice(token, player, title, `<div class="modal-info">${escapeHTML(description)}<br><br>Баланс: $${player.money}.</div>`);
+
+  addLog(
+    `${title}: ${player.name} ` +
+    `${amount >= 0 ? "+" : "−"}$${Math.abs(amount)}.`
+  );
+
+  await gameNotice(
+    token,
+    player,
+    title,
+    `<div class="modal-info">
+      ${escapeHTML(description)}<br><br>
+      Баланс: $${player.money}.
+    </div>`
+  );
 }
+
 async function handleVPN(token, player) {
-  const free = BOARD_DATA.map((c, ci) => ci).filter(ci => BOARD_DATA[ci].type === "company" && getCellOwnerId(ci) === null);
-  if (!free.length) { addLog("🌐 Свободных компаний нет."); return; }
-  const target = randomItem(free);
+  const freeCompanies = BOARD_DATA
+    .map((cell, ci) => ci)
+    .filter(ci =>
+      BOARD_DATA[ci].type === "company" &&
+      getCellOwnerId(ci) === null
+    );
+
+  if (!freeCompanies.length) {
+    addLog("🌐 VPN: свободных компаний нет.");
+    return;
+  }
+
+  const target = randomItem(freeCompanies);
+
   player.pos = target;
   addLog(`🌐 ${player.name} → ${BOARD_DATA[target].name}.`);
-  await gameNotice(token, player, "🌐 VPN", `<div class="modal-info">Телепорт на ${escapeHTML(BOARD_DATA[target].name)}.</div>`);
+
+  await gameNotice(
+    token,
+    player,
+    "🌐 VPN",
+    `<div class="modal-info">
+      Телепорт на ${escapeHTML(BOARD_DATA[target].name)}.
+    </div>`
+  );
+
   assertSession(token);
   await handleCompany(token, player, target, BOARD_DATA[target]);
 }
+
 async function handleDDoS(token, player) {
-  const targets = activePlayers().filter(x => x.id !== player.id).flatMap(x => x.companies);
-  if (!targets.length) { addLog("⚔️ DDoS: нет целей."); return; }
+  const targets = activePlayers()
+    .filter(item => item.id !== player.id)
+    .flatMap(item => item.companies);
+
+  if (!targets.length) {
+    addLog("⚔️ DDoS: подходящих целей нет.");
+    return;
+  }
+
   const target = randomItem(targets);
+
+  // После завершения текущего хода остаются два полных хода.
   state.blockedCells[target] = state.turnNumber + 3;
+
   addLog(`⚔️ ${BOARD_DATA[target].name}: блокировка аренды.`);
-  await gameNotice(token, player, "⚔️ DDoS", `<div class="modal-info">${escapeHTML(BOARD_DATA[target].name)} не приносит аренду 2 хода.</div>`);
+
+  await gameNotice(
+    token,
+    player,
+    "⚔️ DDoS",
+    `<div class="modal-info">
+      ${escapeHTML(BOARD_DATA[target].name)}
+      не приносит аренду в течение следующих двух ходов.
+    </div>`
+  );
 }
+
 async function handleCell(token, player, ci) {
   assertSession(token);
+
   const cell = BOARD_DATA[ci];
-  if (!cell) throw new Error(`Не найдена клетка ${ci}.`);
+
+  if (!cell) {
+    throw new Error(`Не найдена клетка ${ci}.`);
+  }
+
   switch (cell.type) {
-    case "company": await handleCompany(token, player, ci, cell); break;
-    case "chance": { const ev = randomItem(currentTheme.chance); await moneyEvent(token, player, "🎴 ШАНС", ev[1], ev[0]); break; }
-    case "treasury": { const ev = randomItem(currentTheme.treasury); await moneyEvent(token, player, "🎴 КАЗНА", ev[1], ev[0]); break; }
-    case "bug": case "earthquake": case "calc_error": case "cataclysm":
+    case "company":
+      await handleCompany(token, player, ci, cell);
+      break;
+
+    case "chance": {
+      const event = randomItem(CHANCE_EVENTS);
+
+      await moneyEvent(
+        token,
+        player,
+        "🎴 ШАНС",
+        event[1],
+        event[0]
+      );
+
+      break;
+    }
+
+    case "treasury": {
+      const event = randomItem(TREASURY_EVENTS);
+
+      await moneyEvent(
+        token,
+        player,
+        "🎴 КАЗНА",
+        event[1],
+        event[0]
+      );
+
+      break;
+    }
+
+    case "bug":
       player.pos = (player.pos - 3 + BOARD_SIZE) % BOARD_SIZE;
-      await moneyEvent(token, player, cell.name, -100, `Потеря $100 и откат на три клетки.`);
+
+      await moneyEvent(
+        token,
+        player,
+        "💥 БАГ",
+        -100,
+        "Потеря $100 и откат на три клетки. " +
+        "Клетка после отката повторно не разыгрывается."
+      );
+
       break;
-    case "tax": await moneyEvent(token, player, "🧾 НАЛОГ", -150, "Уплата налога: $150."); break;
-    case "hackathon": case "tournament": case "olympiad": case "discovery":
-      await moneyEvent(token, player, cell.name, 200, "Награда за победу: $200."); break;
-    case "sandbox": case "island": case "compass": case "archive":
-      await moneyEvent(token, player, cell.name, -100, "Расходы: $100."); break;
-    case "vpn": case "visa": await handleVPN(token, player); break;
-    case "ddos": case "sanctions": case "war": case "math_error": await handleDDoS(token, player); break;
-    case "opensource": case "carnival": case "abacus": case "manifest":
+
+    case "tax":
+      await moneyEvent(
+        token,
+        player,
+        "🧾 НАЛОГ",
+        -150,
+        "Уплата налога: $150."
+      );
+      break;
+
+    case "hackathon":
+      await moneyEvent(
+        token,
+        player,
+        "🏆 ХАКАТОН",
+        200,
+        "Награда за победу: $200."
+      );
+      break;
+
+    case "sandbox":
+      await moneyEvent(
+        token,
+        player,
+        "🔒 SANDBOX",
+        -100,
+        "Расходы на изолированную среду: $100."
+      );
+      break;
+
+    case "vpn":
+      await handleVPN(token, player);
+      break;
+
+    case "ddos":
+      await handleDDoS(token, player);
+      break;
+
+    case "opensource":
       player.money += 150;
-      activePlayers().forEach(x => { if (x.id !== player.id) x.money += 50; });
+
+      activePlayers().forEach(item => {
+        if (item.id !== player.id) {
+          item.money += 50;
+        }
+      });
+
       playSound("success");
-      addLog(`${cell.name}: ${player.name} +$150, остальным +$50.`);
-      await gameNotice(token, player, cell.name, `<div class="modal-info">Тебе $150.<br>Остальным по $50.</div>`);
+      addLog(`🐧 ${player.name}: +$150, остальным активным игрокам +$50.`);
+
+      await gameNotice(
+        token,
+        player,
+        "🐧 OPEN SOURCE",
+        `<div class="modal-info">
+          Ты получаешь $150.<br>
+          Остальные активные игроки получают по $50.
+        </div>`
+      );
+
       break;
-    default: break;
+
+    default:
+      // На старте бонус уже начислен во время движения.
+      break;
   }
 }
 
-// ==================== ДОЛГИ ====================
+// ==================== ДОЛГИ И БАНКРОТСТВО ====================
+
 function eliminatePlayer(player) {
-  for (const ci of player.companies) { delete state.owners[ci]; delete state.mortgagedCells[ci]; delete state.buildings[ci]; delete state.blockedCells[ci]; }
-  player.companies = []; player.money = 0; player.bankrupt = true;
-  addLog(`💀 ${player.name} обанкротился.`);
+  for (const ci of player.companies) {
+    delete state.owners[ci];
+    delete state.mortgagedCells[ci];
+    delete state.buildings[ci];
+    delete state.blockedCells[ci];
+  }
+
+  player.companies = [];
+  player.money = 0;
+  player.bankrupt = true;
+
+  addLog(`💀 ${player.name} обанкротился и выбыл из игры.`);
   playSound("error");
 }
+
 async function settleDebts(token) {
   for (const player of state.players) {
     if (player.bankrupt || player.money >= 0) continue;
+
     while (player.money < 0) {
       assertSession(token);
-      const available = player.companies.filter(ci => !state.mortgagedCells[ci]);
-      const possible = available.reduce((t, ci) => t + Math.floor(BOARD_DATA[ci].price * 0.5), 0);
-      if (player.money + possible < 0) {
+
+      const available = player.companies.filter(
+        ci => !state.mortgagedCells[ci]
+      );
+
+      const possibleIncome = available.reduce(
+        (total, ci) =>
+          total + Math.floor(BOARD_DATA[ci].price * 0.5),
+        0
+      );
+
+      if (player.money + possibleIncome < 0) {
         eliminatePlayer(player);
+
         updateUI();
-        if (!player.isAI) await gameDialog(token, "💀 БАНКРОТСТВО", `<div class="modal-info">Залога не хватает.<br>${escapeHTML(player.name)} выбывает.</div>`);
+
+        if (!player.isAI) {
+          await gameDialog(
+            token,
+            "💀 БАНКРОТСТВО",
+            `<div class="modal-info">
+              Даже залог всех компаний не покрывает долг.<br>
+              ${escapeHTML(player.name)} выбывает.
+            </div>`
+          );
+        }
+
         break;
       }
-      if (player.isAI) { const t = [...available].sort((a, b) => BOARD_DATA[a].price - BOARD_DATA[b].price)[0]; mortgageCompany(player, t); continue; }
-      const choice = await gameDialog(token, "💳 ПОКРЫТЬ ДОЛГ",
-        `<div class="modal-info">${escapeHTML(player.name)}<br>Баланс: $${player.money}<br><br>Выбери компанию для залога.</div>`,
-        available.map(ci => ({ label: `[ ЗАЛОЖИТЬ ] ${BOARD_DATA[ci].name} +$${Math.floor(BOARD_DATA[ci].price * 0.5)}`, value: ci, kind: "primary" })));
-      if (Number.isInteger(choice)) { mortgageCompany(player, choice); updateUI(); }
+
+      if (player.isAI) {
+        const target = [...available].sort(
+          (a, b) => BOARD_DATA[a].price - BOARD_DATA[b].price
+        )[0];
+
+        mortgageCompany(player, target);
+        continue;
+      }
+
+      const choice = await gameDialog(
+        token,
+        "💳 НУЖНО ПОКРЫТЬ ДОЛГ",
+        `<div class="modal-info">
+          ${escapeHTML(player.name)}<br>
+          Баланс: $${player.money}<br><br>
+          Выбери компанию для залога.
+        </div>`,
+        available.map(ci => ({
+          label:
+            `[ ЗАЛОЖИТЬ ] ${BOARD_DATA[ci].name} ` +
+            `+$${Math.floor(BOARD_DATA[ci].price * 0.5)}`,
+          value: ci,
+          kind: "primary"
+        }))
+      );
+
+      if (Number.isInteger(choice)) {
+        mortgageCompany(player, choice);
+        updateUI();
+      }
     }
   }
-  if (activePlayers().length <= 1) { await endGame(token); return false; }
+
+  if (activePlayers().length <= 1) {
+    await endGame(token);
+    return false;
+  }
+
   return true;
 }
 
-// ==================== КОНЕЦ ХОДА ====================
+// ==================== ХОДЫ И ЗАВЕРШЕНИЕ ИГРЫ ====================
+
 function finishTurn() {
   if (!state || state.gameOver) return;
-  state.players.forEach(p => {
-    const h = state.balanceHistory[p.id] || [];
-    h.push(p.money);
-    if (h.length > 30) h.shift();
-    state.balanceHistory[p.id] = h;
+
+  state.players.forEach(player => {
+    const history = state.balanceHistory[player.id] || [];
+
+    history.push(player.money);
+
+    if (history.length > 30) {
+      history.shift();
+    }
+
+    state.balanceHistory[player.id] = history;
   });
-  let next = state.currentPlayerIdx;
-  do { next = (next + 1) % state.players.length; } while (state.players[next].bankrupt);
-  state.currentPlayerIdx = next;
+
+  let nextIndex = state.currentPlayerIdx;
+
+  do {
+    nextIndex = (nextIndex + 1) % state.players.length;
+  } while (state.players[nextIndex].bankrupt);
+
+  state.currentPlayerIdx = nextIndex;
   state.turnNumber++;
   state.phase = "ready";
-  for (const ci of Object.keys(state.blockedCells)) if (state.blockedCells[ci] <= state.turnNumber) delete state.blockedCells[ci];
+
+  for (const ci of Object.keys(state.blockedCells)) {
+    if (state.blockedCells[ci] <= state.turnNumber) {
+      delete state.blockedCells[ci];
+    }
+  }
+
   updateUI();
   saveGame(true);
   scheduleAI();
 }
+
 async function skipTurn() {
-  if (!state || state.gameOver || state.phase !== "ready" || modalResolve) return;
-  const p = currentPlayer();
-  if (!p || p.isAI || p.bankrupt) return;
-  if (p.money < SKIP_COST) { openDialog("Недостаточно средств", `<div class="modal-info">Для пропуска нужно $${SKIP_COST}.</div>`); return; }
+  if (
+    !state ||
+    state.gameOver ||
+    state.phase !== "ready" ||
+    modalResolve
+  ) {
+    return;
+  }
+
+  const player = currentPlayer();
+
+  if (!player || player.isAI || player.bankrupt) return;
+
+  if (player.money < SKIP_COST) {
+    openDialog(
+      "Недостаточно средств",
+      `<div class="modal-info">
+        Для пропуска нужно $${SKIP_COST}.
+      </div>`
+    );
+
+    return;
+  }
+
   const token = sessionId;
+
   state.phase = "confirming";
   updateControls();
+
   try {
-    const choice = await gameDialog(token, "⏭ ПРОПУСК", `<div class="modal-info">Пропустить ход за $${SKIP_COST}?</div>`,
-      [{ label: `[ ПРОПУСТИТЬ ] $${SKIP_COST}`, value: "skip", kind: "primary" }, { label: "[ ОТМЕНА ]", value: "cancel" }]);
-    if (choice === "skip") { p.money -= SKIP_COST; addLog(`⏭ ${p.name} пропустил ход: −$${SKIP_COST}.`); finishTurn(); }
-    else { state.phase = "ready"; updateUI(); }
-  } catch (e) { reportError(e); }
+    const choice = await gameDialog(
+      token,
+      "⏭ ПРОПУСК ХОДА",
+      `<div class="modal-info">
+        Пропустить ход за $${SKIP_COST}?
+      </div>`,
+      [
+        {
+          label: `[ ПРОПУСТИТЬ ] $${SKIP_COST}`,
+          value: "skip",
+          kind: "primary"
+        },
+        {
+          label: "[ ОТМЕНА ]",
+          value: "cancel"
+        }
+      ]
+    );
+
+    if (choice === "skip") {
+      player.money -= SKIP_COST;
+      addLog(`⏭ ${player.name} пропустил ход: −$${SKIP_COST}.`);
+
+      finishTurn();
+    } else {
+      state.phase = "ready";
+      updateUI();
+    }
+  } catch (error) {
+    reportError(error);
+  }
 }
+
 async function endGame(token) {
   state.gameOver = true;
   state.phase = "finished";
-  clearTimeout(aiTimer); aiTimer = null;
-  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+
+  clearTimeout(aiTimer);
+  aiTimer = null;
+
+  try {
+    localStorage.removeItem(SAVE_KEY);
+  } catch (error) {
+    console.warn("Не удалось удалить сохранение:", error);
+  }
+
   const winner = activePlayers()[0];
+
   updateUI();
   playSound("win");
-  launchConfetti();
-  const results = state.players.map(p => `${p.marker} ${escapeHTML(p.name)}: ${p.bankrupt ? "банкрот" : `$${p.money}, компаний: ${p.companies.length}`}`).join("<br>");
-  const quizStats = `<br><br>📊 Вопросов: ${state.stats.questionsAsked} | ✓ Верных: ${state.stats.questionsCorrect}`;
-  const choice = await gameDialog(token, "🏆 ИГРА ОКОНЧЕНА",
-    `<div class="modal-info">${winner ? `Победитель: ${winner.marker} ${escapeHTML(winner.name)}` : "Все выбыли."}<br><br>${results}${quizStats}</div>`,
-    [{ label: "[ НОВАЯ ИГРА ]", value: "restart", kind: "primary" }, { label: "[ В МЕНЮ ]", value: "menu" }]);
-  if (choice === "restart") restartGame(); else backToMenu();
+
+  const results = state.players.map(player => `
+    ${player.marker} ${escapeHTML(player.name)}:
+    ${player.bankrupt
+      ? "банкрот"
+      : `$${player.money}, компаний: ${player.companies.length}`}
+  `).join("<br>");
+
+  const choice = await gameDialog(
+    token,
+    "🏆 ИГРА ОКОНЧЕНА",
+    `<div class="modal-info">
+      ${winner
+        ? `Победитель: ${winner.marker} ${escapeHTML(winner.name)}`
+        : "Все игроки выбыли."}
+      <br><br>
+      ${results}
+    </div>`,
+    [
+      {
+        label: "[ НОВАЯ ИГРА ]",
+        value: "restart",
+        kind: "primary"
+      },
+      {
+        label: "[ В МЕНЮ ]",
+        value: "menu"
+      }
+    ]
+  );
+
+  if (choice === "restart") {
+    restartGame();
+  } else {
+    backToMenu();
+  }
 }
 
 // ==================== СТАТИСТИКА ====================
+
 function showStats() {
   if (!state || state.phase !== "ready") return;
-  const rows = state.players.map(p => {
-    const monos = GROUPS.filter(g => checkMonopoly(p.id, g)).length;
-    const mortg = p.companies.filter(ci => state.mortgagedCells[ci]).length;
-    return `<tr>
-      <td style="color:${p.color}">${p.marker} ${escapeHTML(p.name)} ${p.bankrupt ? "✗" : ""}</td>
-      <td>$${p.money}</td>
-      <td>${p.companies.length}</td>
-      <td>${mortg}</td>
-      <td>${monos}</td>
-    </tr>`;
+
+  const rows = state.players.map(player => {
+    const monopolies = Object.keys(SECTOR_COUNTS)
+      .filter(sector => checkMonopoly(player.id, sector))
+      .length;
+
+    const mortgaged = player.companies.filter(
+      ci => state.mortgagedCells[ci]
+    ).length;
+
+    return `
+      <tr>
+        <td style="color:${player.color}">
+          ${player.marker} ${escapeHTML(player.name)}
+          ${player.bankrupt ? " ✗" : ""}
+        </td>
+        <td>$${player.money}</td>
+        <td>${player.companies.length}</td>
+        <td>${mortgaged}</td>
+        <td>${monopolies}</td>
+      </tr>
+    `;
   }).join("");
-  openDialog("📊 СТАТИСТИКА",
-    `<canvas id="stats-canvas" class="stats-chart" width="500" height="180"></canvas>
-     <div class="stats-wrap"><table class="stats-table">
-       <thead><tr><th>Игрок</th><th>Баланс</th><th>Комп.</th><th>Залог</th><th>Моноп.</th></tr></thead>
-       <tbody>${rows}</tbody>
-     </table></div>
-     <div class="quiz-stat-line">📊 Вопросов: <strong>${state.stats.questionsAsked}</strong> | ✓ Верных: <strong>${state.stats.questionsCorrect}</strong></div>
-     <div class="modal-buttons" style="margin-top:10px">
-       <button type="button" class="btn-primary" onclick="closeModal();openTradeDialog(${state.currentPlayerIdx});">🤝 ПРЕДЛОЖИТЬ ОБМЕН</button>
-     </div>`);
+
+  openDialog(
+    "📊 СТАТИСТИКА",
+    `<canvas
+       id="stats-canvas"
+       class="stats-chart"
+       width="500"
+       height="180"
+     ></canvas>
+
+     <div class="stats-wrap">
+       <table class="stats-table">
+         <thead>
+           <tr>
+             <th>Игрок</th>
+             <th>Баланс</th>
+             <th>Комп.</th>
+             <th>Залог</th>
+             <th>Моноп.</th>
+           </tr>
+         </thead>
+         <tbody>${rows}</tbody>
+       </table>
+     </div>`
+  );
+
   drawStatsChart();
 }
+
 function drawStatsChart() {
-  const c = $("stats-canvas");
-  if (!c || !state) return;
-  const ctx = c.getContext("2d"); if (!ctx) return;
-  const W = c.width, H = c.height;
-  const left = 60, right = W - 12, top = 12, bottom = H - 22;
-  let min = 0, max = 1500;
-  Object.values(state.balanceHistory).forEach(h => h.forEach(v => { min = Math.min(min, v); max = Math.max(max, v); }));
+  const canvas = $("stats-canvas");
+  if (!canvas || !state) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const width = canvas.width;
+  const height = canvas.height;
+
+  const left = 60;
+  const right = width - 12;
+  const top = 12;
+  const bottom = height - 22;
+
+  let min = 0;
+  let max = 1000;
+
+  Object.values(state.balanceHistory).forEach(history => {
+    history.forEach(value => {
+      min = Math.min(min, value);
+      max = Math.max(max, value);
+    });
+  });
+
   const range = max - min || 1;
-  ctx.clearRect(0, 0, W, H);
+
+  ctx.clearRect(0, 0, width, height);
   ctx.font = "10px Consolas, monospace";
+
   for (let i = 0; i <= 4; i++) {
     const y = top + (bottom - top) * i / 4;
-    const v = Math.round(max - range * i / 4);
-    ctx.strokeStyle = "#21262d"; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
-    ctx.fillStyle = "#8b949e"; ctx.fillText(`$${v}`, 3, y + 3);
-  }
-  const maxLen = Math.max(2, ...state.players.map(p => (state.balanceHistory[p.id] || []).length));
-  state.players.forEach(p => {
-    const h = state.balanceHistory[p.id] || []; if (!h.length) return;
-    ctx.strokeStyle = p.color; ctx.lineWidth = 2; ctx.beginPath();
-    h.forEach((v, i) => {
-      const x = left + (right - left) * i / (maxLen - 1);
-      const y = top + (bottom - top) * (1 - (v - min) / range);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    });
+    const value = Math.round(max - range * i / 4);
+
+    ctx.strokeStyle = "#21262d";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(right, y);
     ctx.stroke();
+
+    ctx.fillStyle = "#8b949e";
+    ctx.fillText(`$${value}`, 3, y + 3);
+  }
+
+  const maxLength = Math.max(
+    2,
+    ...state.players.map(
+      player => (state.balanceHistory[player.id] || []).length
+    )
+  );
+
+  state.players.forEach(player => {
+    const history = state.balanceHistory[player.id] || [];
+    if (!history.length) return;
+
+    ctx.strokeStyle = player.color;
+    ctx.fillStyle = player.color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+
+    history.forEach((value, index) => {
+      const x = left +
+        (right - left) * index / (maxLength - 1);
+
+      const y = top +
+        (bottom - top) * (1 - (value - min) / range);
+
+      if (index === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    });
+
+    ctx.stroke();
+
+    if (history.length === 1) {
+      const y = top +
+        (bottom - top) * (1 - (history[0] - min) / range);
+
+      ctx.beginPath();
+      ctx.arc(left, y, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
   });
+
   ctx.fillStyle = "#8b949e";
-  ctx.fillText("История баланса", left, H - 5);
+  ctx.fillText("История баланса по завершённым ходам", left, height - 5);
 }
 
 // ==================== СОХРАНЕНИЕ ====================
+
 function refreshLoadButton() {
-  try { $("load-btn").disabled = !localStorage.getItem(SAVE_KEY); }
-  catch (e) { $("load-btn").disabled = true; $("menu-status").textContent = "Хранилище недоступно."; }
-}
-function saveGame(silent = false) {
-  if (!state || state.gameOver || state.phase !== "ready") return false;
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-    refreshLoadButton();
-    if (!silent) { playSound("buy"); openDialog("💾 СОХРАНЕНО", `<div class="modal-info">Позиция сохранена.</div>`); }
-    return true;
-  } catch (e) {
-    console.warn("Ошибка сохранения:", e);
-    if (!silent) openDialog("Сохранение недоступно", `<div class="modal-info">Браузер не разрешил запись.</div>`);
-    return false;
-  }
-}
-function validateSave(data) {
-  const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
-  if (!isObj(data) || data.version !== SAVE_VERSION) throw new Error("Сохранение от другой версии.");
-  const theme = THEMES[data.themeId];
-  if (!theme) throw new Error("Неизвестная тема.");
-  initThemeData(theme);
-  if (data.boardSize !== BOARD_SIZE) throw new Error("Размер поля не совпадает.");
-  if (!Array.isArray(data.players) || data.players.length < 2 || data.players.length > 4 ||
-      !Number.isInteger(data.currentPlayerIdx) || data.currentPlayerIdx < 0 || data.currentPlayerIdx >= data.players.length ||
-      !Number.isInteger(data.turnNumber) || data.turnNumber < 1 || data.phase !== "ready" || data.gameOver !== false) {
-    throw new Error("Повреждены данные сохранения.");
-  }
-  for (const k of ["owners", "mortgagedCells", "buildings", "blockedCells", "balanceHistory"]) if (!isObj(data[k])) throw new Error(`Повреждён раздел: ${k}.`);
-  const owners = {}, used = new Set();
-  data.players.forEach((p, i) => {
-    if (!isObj(p) || p.id !== i || !Number.isFinite(p.money) || p.money < 0 || !Number.isInteger(p.pos) || p.pos < 0 || p.pos >= BOARD_SIZE || !Array.isArray(p.companies) || typeof p.bankrupt !== "boolean" || typeof p.isAI !== "boolean") throw new Error("Повреждены данные игрока.");
-    p.name = `P${i + 1}`; p.color = PLAYER_COLORS[i]; p.marker = PLAYER_MARKERS[i];
-    for (const ci of p.companies) {
-      if (!Number.isInteger(ci) || BOARD_DATA[ci]?.type !== "company" || used.has(ci)) throw new Error("Повреждён список компаний.");
-      used.add(ci); owners[ci] = p.id;
-    }
-    const h = data.balanceHistory[p.id];
-    data.balanceHistory[p.id] = Array.isArray(h) && h.every(Number.isFinite) ? h.slice(-30) : [p.money];
-  });
-  data.owners = owners;
-  const m = {}, b = {}, bl = {};
-  for (const ci of used) {
-    if (data.mortgagedCells[ci]) m[ci] = true;
-    const bd = data.buildings[ci];
-    if (isObj(bd)) { const hotels = bd.hotels === 1 ? 1 : 0; b[ci] = { houses: hotels || bd.houses === 1 ? 1 : 0, hotels }; }
-    const ex = data.blockedCells[ci];
-    if (Number.isInteger(ex) && ex > data.turnNumber) bl[ci] = ex;
-  }
-  data.mortgagedCells = m; data.buildings = b; data.blockedCells = bl;
-  data.gameLog = Array.isArray(data.gameLog) ? data.gameLog.filter(x => typeof x === "string").slice(-100) : [];
-  data.dice1 = Number.isInteger(data.dice1) && data.dice1 >= 1 && data.dice1 <= 6 ? data.dice1 : 1;
-  data.dice2 = Number.isInteger(data.dice2) && data.dice2 >= 1 && data.dice2 <= 6 ? data.dice2 : 1;
-  data.diceSum = data.dice1 + data.dice2;
-  data.usedQuestions = isObj(data.usedQuestions) ? data.usedQuestions : {};
-  data.stats = isObj(data.stats) ? data.stats : { questionsAsked: 0, questionsCorrect: 0 };
-  if (data.players[data.currentPlayerIdx].bankrupt || data.players.filter(p => !p.bankrupt).length < 2) throw new Error("Нет продолжающейся игры.");
-  return data;
-}
-function loadGame() {
-  try {
-    const raw = localStorage.getItem(SAVE_KEY);
-    if (!raw) { openDialog("Нет сохранения", `<div class="modal-info">Сохранённая игра не найдена.</div>`); refreshLoadButton(); return; }
-    const restored = validateSave(JSON.parse(raw));
-    stopSession();
-    state = restored;
-    numPlayers = state.players.length;
-    state.players.forEach((p, i) => { playerConfigs[i].isAI = p.isAI; });
-    showGameScreen();
-    buildBoard();
-    addLog("💾 Сохранение загружено.");
-    updateUI();
-    drawInitialDice();
-    scheduleAI();
-  } catch (e) {
-    console.error("Ошибка загрузки:", e);
-    openDialog("Не удалось загрузить", `<div class="modal-info">${escapeHTML(e instanceof Error ? e.message : String(e))}</div>`);
+    $("load-btn").disabled = !localStorage.getItem(SAVE_KEY);
+  } catch (error) {
+    $("load-btn").disabled = true;
+
+    $("menu-status").textContent =
+      "Хранилище браузера недоступно. Играть можно без сохранений.";
   }
 }
 
-// ==================== ИНИЦИАЛИЗАЦИЯ ====================
-window.openTradeDialog = openTradeDialog;
+function saveGame(silent = false) {
+  if (
+    !state ||
+    state.gameOver ||
+    state.phase !== "ready"
+  ) {
+    return false;
+  }
+
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    refreshLoadButton();
+
+    if (!silent) {
+      playSound("buy");
+
+      openDialog(
+        "💾 СОХРАНЕНО",
+        `<div class="modal-info">
+          Текущая позиция сохранена в этом браузере.
+        </div>`
+      );
+    }
+
+    return true;
+  } catch (error) {
+    console.warn("Ошибка сохранения:", error);
+
+    if (!silent) {
+      openDialog(
+        "Сохранение недоступно",
+        `<div class="modal-info">
+          Браузер не разрешил запись в localStorage.
+          Проверь настройки хранения данных сайта.
+        </div>`
+      );
+    }
+
+    return false;
+  }
+}
+
+function validateSave(data) {
+  const isObject = value =>
+    value !== null &&
+    typeof value === "object" &&
+    !Array.isArray(value);
+
+  if (
+    !isObject(data) ||
+    data.version !== SAVE_VERSION ||
+    data.boardSize !== BOARD_SIZE
+  ) {
+    throw new Error(
+      "Сохранение создано другой версией игры. Начни новую игру."
+    );
+  }
+
+  if (
+    !Array.isArray(data.players) ||
+    data.players.length < 2 ||
+    data.players.length > 4 ||
+    !Number.isInteger(data.currentPlayerIdx) ||
+    data.currentPlayerIdx < 0 ||
+    data.currentPlayerIdx >= data.players.length ||
+    !Number.isInteger(data.turnNumber) ||
+    data.turnNumber < 1 ||
+    data.phase !== "ready" ||
+    data.gameOver !== false
+  ) {
+    throw new Error("Повреждены основные данные сохранения.");
+  }
+
+  for (const key of [
+    "owners",
+    "mortgagedCells",
+    "buildings",
+    "blockedCells",
+    "balanceHistory"
+  ]) {
+    if (!isObject(data[key])) {
+      throw new Error(`Повреждён раздел сохранения: ${key}.`);
+    }
+  }
+
+  const owners = {};
+  const usedCompanies = new Set();
+
+  data.players.forEach((player, index) => {
+    if (
+      !isObject(player) ||
+      player.id !== index ||
+      !Number.isFinite(player.money) ||
+      player.money < 0 ||
+      !Number.isInteger(player.pos) ||
+      player.pos < 0 ||
+      player.pos >= BOARD_SIZE ||
+      !Array.isArray(player.companies) ||
+      typeof player.bankrupt !== "boolean" ||
+      typeof player.isAI !== "boolean"
+    ) {
+      throw new Error("Повреждены данные игрока.");
+    }
+
+    player.name = `P${index + 1}`;
+    player.color = PLAYER_COLORS[index];
+    player.marker = PLAYER_MARKERS[index];
+
+    if (player.bankrupt && player.companies.length) {
+      throw new Error("Некорректные компании выбывшего игрока.");
+    }
+
+    for (const ci of player.companies) {
+      if (
+        !Number.isInteger(ci) ||
+        BOARD_DATA[ci]?.type !== "company" ||
+        usedCompanies.has(ci)
+      ) {
+        throw new Error("Повреждён список компаний.");
+      }
+
+      usedCompanies.add(ci);
+      owners[ci] = player.id;
+    }
+
+    const history = data.balanceHistory[player.id];
+
+    data.balanceHistory[player.id] =
+      Array.isArray(history) && history.every(Number.isFinite)
+        ? history.slice(-30)
+        : [player.money];
+  });
+
+  data.owners = owners;
+
+  const mortgagedCells = {};
+  const buildings = {};
+  const blockedCells = {};
+
+  for (const ci of usedCompanies) {
+    if (data.mortgagedCells[ci]) {
+      mortgagedCells[ci] = true;
+    }
+
+    const building = data.buildings[ci];
+
+    if (isObject(building)) {
+      const hotels = building.hotels === 1 ? 1 : 0;
+
+      buildings[ci] = {
+        houses: hotels || building.houses === 1 ? 1 : 0,
+        hotels
+      };
+    }
+
+    const expiry = data.blockedCells[ci];
+
+    if (
+      Number.isInteger(expiry) &&
+      expiry > data.turnNumber
+    ) {
+      blockedCells[ci] = expiry;
+    }
+  }
+
+  data.mortgagedCells = mortgagedCells;
+  data.buildings = buildings;
+  data.blockedCells = blockedCells;
+
+  data.gameLog = Array.isArray(data.gameLog)
+    ? data.gameLog.filter(item => typeof item === "string").slice(-100)
+    : [];
+
+  data.diceValue =
+    Number.isInteger(data.diceValue) &&
+    data.diceValue >= 1 &&
+    data.diceValue <= 6
+      ? data.diceValue
+      : 1;
+
+  if (
+    data.players[data.currentPlayerIdx].bankrupt ||
+    data.players.filter(player => !player.bankrupt).length < 2
+  ) {
+    throw new Error("Сохранение не содержит продолжающейся игры.");
+  }
+
+  return data;
+}
+
+function loadGame() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+
+    if (!raw) {
+      openDialog(
+        "Нет сохранения",
+        `<div class="modal-info">
+          Сохранённая игра не найдена.
+        </div>`
+      );
+
+      refreshLoadButton();
+      return;
+    }
+
+    const restored = validateSave(JSON.parse(raw));
+
+    stopSession();
+
+    state = restored;
+    numPlayers = state.players.length;
+
+    state.players.forEach((player, i) => {
+      playerConfigs[i].isAI = player.isAI;
+    });
+
+    showGameScreen();
+    buildBoard();
+
+    addLog("💾 Сохранение загружено.");
+
+    updateUI();
+    drawInitialDice();
+    scheduleAI();
+  } catch (error) {
+    console.error("Ошибка загрузки:", error);
+
+    openDialog(
+      "Не удалось загрузить игру",
+      `<div class="modal-info">
+        ${escapeHTML(
+          error instanceof Error ? error.message : String(error)
+        )}
+      </div>`
+    );
+  }
+}
+
+// ==================== ПОДКЛЮЧЕНИЕ СОБЫТИЙ ====================
+
 function init() {
   try {
+    if (BOARD_SIZE !== GRID_POSITIONS.length) {
+      throw new Error("Количество клеток не совпадает с размером поля.");
+    }
+
     initMenu();
+
     $("start-btn").addEventListener("click", startGame);
     $("load-btn").addEventListener("click", loadGame);
     $("help-btn").addEventListener("click", showHelp);
-    $("roll-btn").addEventListener("click", () => { void playTurn(false); });
-    $("skip-btn").addEventListener("click", () => { void skipTurn(); });
+
+    $("roll-btn").addEventListener("click", () => {
+      void playTurn(false);
+    });
+
+    $("skip-btn").addEventListener("click", () => {
+      void skipTurn();
+    });
+
     $("stats-btn").addEventListener("click", showStats);
     $("help-game-btn").addEventListener("click", showHelp);
-    $("save-btn").addEventListener("click", () => saveGame(false));
-    $("reset-btn").addEventListener("click", () => { if (confirm("Начать новую игру?")) restartGame(); });
-    $("menu-btn").addEventListener("click", () => { if (confirm("Вернуться в меню?")) backToMenu(); });
-    const tradeBtn = $("trade-btn");
-    if (tradeBtn) tradeBtn.addEventListener("click", () => openTradeDialog(state?.currentPlayerIdx));
-    $("board").addEventListener("click", e => { const c = e.target.closest("[data-cell]"); if (c) void manageProperty(Number(c.dataset.cell)); });
-    const assetHandler = e => { const b = e.target.closest("[data-asset]"); if (b) void manageProperty(Number(b.dataset.asset)); };
-    $("left-panel").addEventListener("click", assetHandler);
-    $("right-panel").addEventListener("click", assetHandler);
-  } catch (e) {
-    $("menu-status").textContent = "Ошибка инициализации. Подробности в консоли.";
-    reportError(e);
+
+    $("save-btn").addEventListener("click", () => {
+      saveGame(false);
+    });
+
+    $("reset-btn").addEventListener("click", () => {
+      if (confirm("Начать новую игру с теми же игроками?")) {
+        restartGame();
+      }
+    });
+
+    $("menu-btn").addEventListener("click", () => {
+      if (
+        confirm(
+          "Вернуться в меню? Незавершённый ход не сохраняется."
+        )
+      ) {
+        backToMenu();
+      }
+    });
+
+    $("board").addEventListener("click", event => {
+      const cell = event.target.closest("[data-cell]");
+
+      if (cell) {
+        void manageProperty(Number(cell.dataset.cell));
+      }
+    });
+
+    const assetClickHandler = event => {
+      const button = event.target.closest("[data-asset]");
+
+      if (button) {
+        void manageProperty(Number(button.dataset.asset));
+      }
+    };
+
+    $("left-panel").addEventListener("click", assetClickHandler);
+    $("right-panel").addEventListener("click", assetClickHandler);
+  } catch (error) {
+    $("menu-status").textContent =
+      "Ошибка инициализации. Подробности в консоли браузера.";
+
+    reportError(error);
   }
 }
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
-else init();
+
+// Работает и с defer, и при подключении в конце body.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
